@@ -12,7 +12,7 @@ return [
 
     'app' => [
         // Base URL of the site, no trailing slash (used for canonical/SEO tags)
-        'url'  => 'https://example.com',
+        'url'  => 'https://autismatefeh.ir',
         // Installation secret — regenerate for every install (used in cookies/tokens)
         'key'  => 'change-me-to-a-long-random-string',
         'name' => 'مرکز آموزشی توانبخشی اتیسم عاطفه رفسنجان',
@@ -39,7 +39,7 @@ return [
     'mail' => [
         // PHP mail() based notifications for form submissions
         'enabled'    => true,
-        'from'       => 'noreply@example.com',
+        'from'       => 'noreply@autismatefeh.ir',
         'from_name'  => 'وب‌سایت مرکز عاطفه',
         'notify_to'  => 'admin@example.com', // admin notification recipient
     ],
