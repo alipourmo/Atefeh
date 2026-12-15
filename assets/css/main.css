@@ -1472,3 +1472,24 @@ select.form-control {
   .site-header, .site-footer, .skip-link, .nav-toggle, .btn, .pagination { display: none !important; }
   body { background: #fff; }
 }
+
+
+/* Lucide icon system */
+[data-lucide],
+.service-icon {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    stroke-width: 1.8;
+    vertical-align: middle;
+    flex: 0 0 auto;
+}
+.service-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+.footer-list li > svg {
+    width: 1rem;
+    height: 1rem;
+    margin-inline-end: .35rem;
+}
