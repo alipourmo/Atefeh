@@ -1,0 +1,19 @@
+{
+  "name": "مرکز آموزشی توانبخشی اتیسم عاطفه رفسنجان",
+  "short_name": "مرکز عاطفه",
+  "description": "مرکز روزانه آموزشی و توانبخشی اتیسم عاطفه رفسنجان",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#243247",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

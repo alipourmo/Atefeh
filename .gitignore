@@ -1,0 +1,25 @@
+# Local environment config (contains database credentials)
+/config/config.php
+
+# Runtime data
+/storage/sessions/*
+/storage/logs/*
+/storage/cache/*
+/storage/ratelimit/*
+!/storage/**/.gitkeep
+
+# Uploaded media (site content — kept on server, not in git)
+/uploads/*
+!/uploads/.htaccess
+!/uploads/.gitkeep
+
+# Local dev tooling
+/node_modules/
+/tools/node_modules/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

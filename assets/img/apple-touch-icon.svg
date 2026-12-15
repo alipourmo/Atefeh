@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Text-less favicon fallback -->
+  <rect width="64" height="64" rx="14" fill="#243247"/>
+  <g stroke-linecap="round">
+    <line x1="16" y1="27" x2="13" y2="13" stroke="#F28C28" stroke-width="7"/>
+    <line x1="26" y1="24" x2="24" y2="9"  stroke="#F5C542" stroke-width="7"/>
+    <line x1="37" y1="24" x2="40" y2="9"  stroke="#55A630" stroke-width="7"/>
+    <line x1="47" y1="27" x2="51" y2="14" stroke="#2878C7" stroke-width="7"/>
+  </g>
+  <circle cx="32" cy="43" r="14" fill="#E83D36"/>
+</svg>

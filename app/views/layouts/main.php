@@ -1,0 +1,205 @@
+<?php
+/**
+ * Public site layout (RTL, Persian).
+ *
+ * @var string $content
+ * @var \App\Core\Meta|null $meta
+ */
+
+use App\Core\Meta;
+use App\Core\Settings;
+
+$meta = $meta ?? Meta::bare((string) Settings::get('site_name', config('app.name', 'مرکز عاطفه')));
+$meta->defaultSchema();
+
+$siteName = (string) Settings::get('site_name', 'مرکز آموزشی توانبخشی اتیسم عاطفه رفسنجان');
+$shortName = (string) Settings::get('site_short_name', 'مرکز عاطفه رفسنجان');
+$seoSuffix = (string) Settings::get('seo_title_suffix', '');
+$fullTitle = $meta->title !== '' ? $meta->title . $seoSuffix : $siteName;
+$description = $meta->description !== '' ? $meta->description : (string) Settings::get('seo_default_description', '');
+$canonical = $meta->canonical !== '' ? $meta->canonical : url(ltrim($_SERVER['REQUEST_URI'] ?? '/', '/'));
+
+$phone1 = (string) Settings::get('contact_phone1', '');
+$phone2 = (string) Settings::get('contact_phone2', '');
+$tel1 = en_num($phone1);
+$tel2 = en_num($phone2);
+$email = (string) Settings::get('contact_email', '');
+$instagramUrl = (string) Settings::get('contact_instagram_url', '');
+$instagramHandle = (string) Settings::get('contact_instagram', '');
+$address = (string) Settings::get('contact_address', '');
+
+$currentPath = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/';
+$logoUrl = url('assets/img/logo.svg');
+
+/** @var callable $navActive */
+$navActive = static function (string $path) use ($currentPath): bool {
+    if ($path === '/') {
+        return $currentPath === '/';
+    }
+    return $currentPath === $path || str_starts_with($currentPath, $path . '/');
+};
+
+$navItems = [
+    ['/', 'خانه'],
+    ['/about', 'درباره مرکز'],
+    ['/services', 'خدمات توانبخشی'],
+    ['/shop', 'فروشگاه'],
+    ['/association', 'انجمن اتیسم'],
+    ['/news', 'اخبار و رویدادها'],
+    ['/articles', 'مقالات آموزشی'],
+    ['/contact', 'تماس با ما'],
+];
+?>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title><?= e($fullTitle) ?></title>
+    <?php if ($description !== ''): ?>
+    <meta name="description" content="<?= e($description) ?>">
+    <?php endif; ?>
+    <link rel="canonical" href="<?= e($canonical) ?>">
+    <meta name="robots" content="<?= $meta->noindex ? 'noindex, nofollow' : 'index, follow' ?>">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="<?= e($meta->type) ?>">
+    <meta property="og:site_name" content="<?= e($siteName) ?>">
+    <meta property="og:title" content="<?= e($meta->title !== '' ? $meta->title : $siteName) ?>">
+    <?php if ($description !== ''): ?>
+    <meta property="og:description" content="<?= e($description) ?>">
+    <?php endif; ?>
+    <meta property="og:url" content="<?= e($canonical) ?>">
+    <meta property="og:locale" content="fa_IR">
+    <?php if ($meta->image !== ''): ?>
+    <meta property="og:image" content="<?= e($meta->image) ?>">
+    <?php else: ?>
+    <meta property="og:image" content="<?= e(url('assets/img/og-default.png')) ?>">
+    <?php endif; ?>
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Icons / manifest -->
+    <link rel="icon" href="<?= e(url('assets/img/favicon.svg')) ?>" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="<?= e(url('assets/img/apple-touch-icon.svg')) ?>">
+    <link rel="manifest" href="<?= e(url('site.webmanifest')) ?>">
+
+    <!-- Styles -->
+    <link rel="preload" href="<?= e(url('assets/fonts/vazirmatn-arabic.woff2')) ?>" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="<?= e(asset('assets/css/main.css')) ?>">
+
+    <?php foreach ($meta->jsonLd as $ld): ?>
+    <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+    <?php endforeach; ?>
+</head>
+<body>
+<a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="<?= e(url('')) ?>">
+            <img src="<?= e($logoUrl) ?>" alt="لوگوی <?= e($shortName) ?>" width="44" height="44">
+            <span class="brand-text">
+                <span class="brand-name"><?= e($shortName) ?></span>
+                <span class="brand-sub">مرکز روزانه آموزشی و توانبخشی اتیسم</span>
+            </span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="منوی اصلی">
+            <ul class="nav-list">
+                <?php foreach ($navItems as [$path, $label]): ?>
+                <li>
+                    <a href="<?= e(url(ltrim($path, '/'))) ?>"
+                       <?= $navActive($path) ? 'aria-current="page"' : '' ?>><?= e($label) ?></a>
+                </li>
+                <?php endforeach; ?>
+                <li class="nav-donate-item">
+                    <a class="btn btn-primary btn-sm" href="<?= e(url('donation')) ?>"
+                       style="margin-inline-start:.5rem">حمایت از ما</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <a class="btn btn-primary btn-sm" href="<?= e(url('donation')) ?>">حمایت از ما</a>
+            <a class="btn btn-secondary btn-sm btn-donate-mobile" href="<?= e(url('shop')) ?>">فروشگاه</a>
+            <button class="nav-toggle" id="nav-toggle" type="button"
+                    aria-expanded="false" aria-controls="main-nav" aria-label="باز و بستن منو">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="4" y1="7" x2="20" y2="7"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/>
+                    <line x1="4" y1="17" x2="20" y2="17"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="main-content">
+<?= $content ?>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">
+                    <img src="<?= e($logoUrl) ?>" alt="" width="48" height="48">
+                    <strong><?= e($siteName) ?></strong>
+                </div>
+                <p><?= e((string) Settings::get('footer_text', '')) ?></p>
+                <p style="opacity:.75">همراه خانواده‌ها در مسیر آموزش، توانمندسازی و ساختن فرصت‌های برابر.</p>
+            </div>
+
+            <div>
+                <h3>دسترسی سریع</h3>
+                <ul class="footer-list">
+                    <li><a href="<?= e(url('about')) ?>">درباره مرکز</a></li>
+                    <li><a href="<?= e(url('services')) ?>">خدمات توانبخشی</a></li>
+                    <li><a href="<?= e(url('gallery')) ?>">گالری مرکز</a></li>
+                    <li><a href="<?= e(url('donation')) ?>">راه‌های حمایت</a></li>
+                    <li><a href="<?= e(url('privacy')) ?>">سیاست حریم خصوصی</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>بخش‌های سایت</h3>
+                <ul class="footer-list">
+                    <li><a href="<?= e(url('shop')) ?>">کسب‌وکارها و محصولات</a></li>
+                    <li><a href="<?= e(url('association')) ?>">انجمن اتیسم رفسنجان</a></li>
+                    <li><a href="<?= e(url('news')) ?>">اخبار و رویدادها</a></li>
+                    <li><a href="<?= e(url('articles')) ?>">مقالات آموزشی</a></li>
+                    <li><a href="<?= e(url('contact')) ?>">تماس با ما</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>ارتباط با مرکز</h3>
+                <ul class="footer-list">
+                    <li>📍 <?= e($address) ?></li>
+                    <li>📞 <a href="tel:<?= e($tel1) ?>" dir="ltr"><?= e($phone1) ?></a></li>
+                    <li>📞 <a href="tel:<?= e($tel2) ?>" dir="ltr"><?= e($phone2) ?></a></li>
+                    <li>✉️ <a href="mailto:<?= e($email) ?>" dir="ltr"><?= e($email) ?></a></li>
+                    <li>📷 <a href="<?= e($instagramUrl) ?>" rel="noopener noreferrer" target="_blank"><?= e($instagramHandle) ?></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <?= e(fa_num(date('Y'))) ?> <?= e($siteName) ?> — تمام حقوق محفوظ است.</span>
+            <span>طراحی‌شده با احترام به کرامت و تفاوت‌های فردی افراد دارای اتیسم</span>
+        </div>
+    </div>
+</footer>
+
+<!-- Lightbox (gallery) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="نمایش تصویر" hidden>
+    <button class="lightbox-close" type="button" aria-label="بستن">×</button>
+    <div class="lightbox-content" id="lightbox-content"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="<?= e(asset('assets/js/main.js')) ?>" defer></script>
+</body>
+</html>

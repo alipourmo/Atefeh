@@ -1,0 +1,189 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Core;
+
+/**
+ * Installation library: creates schema, seeds content, creates admin user.
+ * Shared by bin/install.php (CLI) and InstallController (web).
+ */
+final class Installer
+{
+    public const SCHEMA_VERSION = '1';
+
+    /**
+     * Runs the installation.
+     *
+     * @return list<string> human-readable log lines
+     * @throws \RuntimeException on failure
+     */
+    public static function install(
+        string $adminUsername,
+        ?string $adminPassword,
+        ?string $adminEmail,
+        string $adminName = 'مدیر سایت',
+        bool $force = false
+    ): array {
+        $log = [];
+
+        // 1. Schema ----------------------------------------------------
+        $driver = Db::driver();
+        $schemaFile = APP_ROOT . '/database/schema.' . $driver . '.sql';
+        if (!is_file($schemaFile)) {
+            throw new \RuntimeException('Schema file not found: ' . $schemaFile);
+        }
+        $sql = (string) file_get_contents($schemaFile);
+        $pdo = Db::pdo();
+
+        if ($force) {
+            // Drop all tables first (dev/fresh install only)
+            if ($driver === 'sqlite') {
+                $tables = $pdo->query("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")->fetchAll(\PDO::FETCH_COLUMN);
+                $pdo->exec('PRAGMA foreign_keys = OFF');
+                foreach ($tables as $t) {
+                    $pdo->exec('DROP TABLE IF EXISTS "' . $t . '"');
+                }
+                $pdo->exec('PRAGMA foreign_keys = ON');
+            } else {
+                $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+                $tables = $pdo->query('SHOW TABLES')->fetchAll(\PDO::FETCH_COLUMN);
+                foreach ($tables as $t) {
+                    $pdo->exec('DROP TABLE IF EXISTS `' . $t . '`');
+                }
+                $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
+            }
+            $log[] = 'Existing tables dropped (--force).';
+        }
+
+        // Split on semicolons at end of statements (no procedures in schema)
+        $statements = array_filter(array_map('trim', explode(';', $sql)));
+        foreach ($statements as $statement) {
+            if ($statement === '' || str_starts_with($statement, '--')) {
+                continue;
+            }
+            $pdo->exec($statement);
+        }
+        $log[] = 'Schema applied (' . $driver . ').';
+
+        // migrations record
+        try {
+            Db::run(
+                'INSERT INTO migrations (version, applied_at) VALUES (:v, :t)',
+                ['v' => self::SCHEMA_VERSION, 't' => date('Y-m-d H:i:s')]
+            );
+        } catch (\Throwable) {
+            // already recorded
+        }
+
+        // 2. Seed content ----------------------------------------------
+        $seeded = 0;
+        $seed = require APP_ROOT . '/database/seed.php';
+        $now = date('Y-m-d H:i:s');
+
+        foreach ($seed['settings'] ?? [] as $key => $value) {
+            $exists = Db::scalar('SELECT COUNT(*) FROM settings WHERE skey = :k', ['k' => $key]);
+            if ((int) $exists === 0) {
+                Db::insert('settings', ['skey' => $key, 'svalue' => (string) $value, 'updated_at' => $now]);
+                $seeded++;
+            }
+        }
+
+        foreach ($seed['services'] ?? [] as $row) {
+            $exists = (int) Db::scalar('SELECT COUNT(*) FROM services WHERE slug = :s', ['s' => $row['slug']]);
+            if ($exists === 0) {
+                Db::insert('services', $row + ['created_at' => $now, 'updated_at' => $now]);
+                $seeded++;
+            }
+        }
+
+        foreach ($seed['categories'] ?? [] as $row) {
+            $exists = (int) Db::scalar('SELECT COUNT(*) FROM categories WHERE slug = :s', ['s' => $row['slug']]);
+            if ($exists === 0) {
+                Db::insert('categories', $row + ['status' => 'published', 'created_at' => $now, 'updated_at' => $now]);
+                $seeded++;
+            }
+        }
+
+        foreach ($seed['news_categories'] ?? [] as $row) {
+            $exists = (int) Db::scalar('SELECT COUNT(*) FROM news_categories WHERE slug = :s', ['s' => $row['slug']]);
+            if ($exists === 0) {
+                Db::insert('news_categories', $row + ['status' => 'published', 'created_at' => $now, 'updated_at' => $now]);
+                $seeded++;
+            }
+        }
+
+        foreach (require APP_ROOT . '/database/articles.php' as $article) {
+            $exists = (int) Db::scalar('SELECT COUNT(*) FROM articles WHERE slug = :s', ['s' => $article['slug']]);
+            if ($exists === 0) {
+                Db::insert('articles', $article + ['created_at' => $now, 'updated_at' => $now]);
+                $seeded++;
+            }
+        }
+        $log[] = "Seed content applied ({$seeded} new records).";
+
+        // 3. Directories ------------------------------------------------
+        foreach (['uploads', 'storage/sessions', 'storage/logs', 'storage/cache', 'storage/ratelimit'] as $dir) {
+            $abs = APP_ROOT . '/' . $dir;
+            if (!is_dir($abs)) {
+                mkdir($abs, 0775, true);
+            }
+            $ht = $abs . '/.htaccess';
+            if (!is_file($ht)) {
+                file_put_contents($ht, "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
+            }
+        }
+        $log[] = 'Runtime directories ready.';
+
+        // 4. Admin user ---------------------------------------------------
+        $userCount = (int) Db::scalar('SELECT COUNT(*) FROM users');
+        if ($userCount === 0) {
+            if ($adminPassword === null || $adminPassword === '') {
+                $adminPassword = self::generatePassword();
+                $printPassword = true;
+            } else {
+                $printPassword = false;
+            }
+            Db::insert('users', [
+                'name' => $adminName,
+                'username' => $adminUsername,
+                'email' => $adminEmail,
+                'password_hash' => password_hash($adminPassword, PASSWORD_DEFAULT),
+                'role' => 'admin',
+                'active' => 1,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+            $log[] = "Admin user \"{$adminUsername}\" created.";
+            if ($printPassword) {
+                $log[] = 'GENERATED ADMIN PASSWORD: ' . $adminPassword . '  (change it after first login)';
+            }
+        } else {
+            $log[] = 'Users already exist — admin creation skipped.';
+        }
+
+        // 5. Lock --------------------------------------------------------
+        @file_put_contents(APP_ROOT . '/storage/install.lock', date('c') . "\n");
+        Settings::flush();
+
+        return $log;
+    }
+
+    public static function isInstalled(): bool
+    {
+        if (is_file(APP_ROOT . '/storage/install.lock')) {
+            return true;
+        }
+        // Fallback: config flag
+        return (bool) Config::get('app.installed', false);
+    }
+
+    private static function generatePassword(): string
+    {
+        // Pronounceable-ish strong password
+        $words = ['atefeh', 'rafsanjan', 'autism', 'center', 'therapy', 'support', 'hope', 'care'];
+        $w1 = $words[array_rand($words)];
+        $w2 = $words[array_rand($words)];
+        return $w1 . '-' . $w2 . '-' . random_int(1000, 9999);
+    }
+}
