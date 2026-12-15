@@ -251,10 +251,17 @@ final class CrudController extends AdminController
             if ($isEmpty) {
                 if (in_array($type, ['relation', 'number', 'date', 'datetime'], true)) {
                     $data[$name] = null;
-                } elseif ($type === 'checkbox') {
-                    $data[$name] = 0;
+                    continue;
                 }
-                continue;
+                if ($type === 'checkbox') {
+                    $data[$name] = 0;
+                    continue;
+                }
+                if (!in_array($type, ['image', 'images'], true)) {
+                    continue;
+                }
+                // image/images fall through: their case handles uploads, URL
+                // input and preservation of the existing value.
             }
 
             switch ($type) {
@@ -346,8 +353,8 @@ final class CrudController extends AdminController
                             }
                         } elseif (!empty($field['allow_url']) && is_string($raw) && $raw !== '' && preg_match('#^https?://#', $raw)) {
                             $data[$name] = $raw;
-                        } elseif (!empty($field['allow_url']) && $raw !== '') {
-                            $data[$name] = (string) $raw;
+                        } elseif (!empty($field['allow_url']) && is_string($raw) && $raw !== '') {
+                            $data[$name] = $raw;
                         } elseif (is_string($existing)) {
                             $data[$name] = $existing;
                         }

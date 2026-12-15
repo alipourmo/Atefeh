@@ -38,8 +38,15 @@ final class App
             return Response::redirect('/install');
         }
 
-        // Maintenance mode (admins can still access /admin)
+        // Maintenance mode (admins can still access /admin).
+        // The admin toggle lives in the settings table; the config file value
+        // is a fallback for installs that force it from config.php.
         $maintenance = (bool) Config::get('app.maintenance', false);
+        try {
+            $maintenance = Settings::get('maintenance', $maintenance ? '1' : '0') === '1';
+        } catch (\Throwable) {
+            // settings table unavailable — keep the config fallback
+        }
         $isInstall = str_starts_with($request->path, '/install');
         $isAdmin = str_starts_with($request->path, '/admin');
         if ($maintenance && !$isInstall && !$isAdmin && !Auth::check()) {

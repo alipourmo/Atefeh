@@ -120,6 +120,24 @@ final class Installer
                 $seeded++;
             }
         }
+
+        // Draft example rows («نمونه») — editors replace them with real content.
+        foreach (['news', 'events', 'products', 'businesses'] as $table) {
+            foreach ($seed[$table] ?? [] as $row) {
+                $exists = (int) Db::scalar(
+                    "SELECT COUNT(*) FROM {$table} WHERE slug = :s",
+                    ['s' => $row['slug']]
+                );
+                if ($exists === 0) {
+                    Db::insert($table, $row + [
+                        'status' => $row['status'] ?? 'draft',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ]);
+                    $seeded++;
+                }
+            }
+        }
         $log[] = "Seed content applied ({$seeded} new records).";
 
         // 3. Directories ------------------------------------------------
