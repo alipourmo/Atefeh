@@ -29,7 +29,11 @@ if (!function_exists('asset')) {
     function asset(string $path): string
     {
         $path = ltrim($path, '/');
-        $url = rtrim((string) config('app.url', ''), '/') . '/' . $path;
+        $base = rtrim((string) config('app.url', 'https://autismatefeh.ir'), '/');
+        if ($base === '' || str_contains($base, 'example.com')) {
+            $base = 'https://autismatefeh.ir';
+        }
+        $url = $base . '/' . $path;
         // When behind a proxy in dev we use relative URLs instead.
         if (config('app.env') === 'development' || config('app.url', '') === '') {
             return '/' . $path;
@@ -47,8 +51,11 @@ if (!function_exists('url')) {
     function url(string $path = ''): string
     {
         $path = ltrim($path, '/');
-        $base = rtrim((string) config('app.url', ''), '/');
-        if ($base === '' || config('app.env') === 'development') {
+        $base = rtrim((string) config('app.url', 'https://autismatefeh.ir'), '/');
+        if ($base === '' || str_contains($base, 'example.com')) {
+            $base = 'https://autismatefeh.ir';
+        }
+        if (config('app.env') === 'development') {
             return '/' . $path;
         }
         return $path === '' ? $base . '/' : $base . '/' . $path;
