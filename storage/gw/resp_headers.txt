@@ -1,3 +1,0 @@
-200
-Content-Type: text/html; charset=utf-8
-X-Session-Id: d34f665a078866ddee82331746fb132a

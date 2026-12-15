@@ -23,3 +23,9 @@
 Thumbs.db
 .idea/
 .vscode/
+
+# Local database + gateway runtime (never ship)
+/storage/*.sqlite
+/storage/*.sqlite-*
+/storage/gw/*
+/storage/install.lock
