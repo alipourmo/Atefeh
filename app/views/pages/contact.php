@@ -19,7 +19,7 @@ use App\Core\View;
         <div class="grid" style="grid-template-columns:1fr 1.2fr;gap:var(--sp-8);align-items:start">
             <div>
                 <div class="contact-method">
-                    <span class="icon" aria-hidden="true">📍</span>
+                    <span class="icon" aria-hidden="true"><i data-lucide="map-pin" aria-hidden="true"></i></span>
                     <div>
                         <h3>آدرس</h3>
                         <p><?= e($address) ?></p>
@@ -29,7 +29,7 @@ use App\Core\View;
                 </div>
 
                 <div class="contact-method" style="margin-top:var(--sp-4)">
-                    <span class="icon" aria-hidden="true">📞</span>
+                    <span class="icon" aria-hidden="true"><i data-lucide="phone" aria-hidden="true"></i></span>
                     <div>
                         <h3>تلفن‌ها</h3>
                         <p>
@@ -40,7 +40,7 @@ use App\Core\View;
                 </div>
 
                 <div class="contact-method" style="margin-top:var(--sp-4)">
-                    <span class="icon" aria-hidden="true">✉️</span>
+                    <span class="icon" aria-hidden="true"><i data-lucide="mail" aria-hidden="true"></i></span>
                     <div>
                         <h3>ایمیل</h3>
                         <p><a href="mailto:<?= e($email) ?>" dir="ltr"><?= e($email) ?></a></p>
@@ -48,7 +48,7 @@ use App\Core\View;
                 </div>
 
                 <div class="contact-method" style="margin-top:var(--sp-4)">
-                    <span class="icon" aria-hidden="true">📷</span>
+                    <span class="icon" aria-hidden="true"><i data-lucide="instagram" aria-hidden="true"></i></span>
                     <div>
                         <h3>اینستاگرام</h3>
                         <p>
