@@ -80,8 +80,8 @@ $navItems = [
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Icons / manifest -->
-    <link rel="icon" href="<?= e(url('assets/img/favicon.svg')) ?>" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="<?= e(url('assets/img/apple-touch-icon.svg')) ?>">
+    <link rel="icon" href="<?= e(url('assets/img/logo.svg')) ?>" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="<?= e(url('assets/img/logo.svg')) ?>">
     <link rel="manifest" href="<?= e(url('site.webmanifest')) ?>">
 
     <!-- Styles -->
