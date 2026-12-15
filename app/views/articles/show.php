@@ -18,7 +18,7 @@ $shareText = rawurlencode((string) $article['title'] . ' — ' . $shareUrl);
         <h1 itemprop="headline" style="font-size:clamp(1.5rem,1.2rem+1.6vw,2.25rem);line-height:1.6"><?= e((string) $article['title']) ?></h1>
         <div class="reading-meta">
             <time datetime="<?= e((string) $article['published_at']) ?>" itemprop="datePublished">
-                📅 انتشار: <?= e(to_fa_date((string) $article['published_at'])) ?>
+                <i data-lucide="calendar-days" aria-hidden="true"></i> انتشار: <?= e(to_fa_date((string) $article['published_at'])) ?>
             </time>
             <?php if (!empty($article['author'])): ?>
                 <span itemprop="author"><?= e((string) $article['author']) ?></span>
