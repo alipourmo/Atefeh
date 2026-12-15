@@ -100,8 +100,7 @@ $navItems = [
         <a class="brand" href="<?= e(url('')) ?>">
             <img src="<?= e($logoUrl) ?>" alt="لوگوی <?= e($shortName) ?>" width="44" height="44">
             <span class="brand-text">
-                <span class="brand-name"><?= e($shortName) ?></span>
-                <span class="brand-sub">مرکز روزانه آموزشی و توانبخشی اتیسم</span>
+                <span class="brand-name">مرکز اتیسم عاطفه رفسنجان</span>
             </span>
         </a>
 
@@ -122,14 +121,9 @@ $navItems = [
 
         <div class="header-actions">
             <a class="btn btn-primary btn-sm" href="<?= e(url('donation')) ?>">حمایت از ما</a>
-            <a class="btn btn-secondary btn-sm btn-donate-mobile" href="<?= e(url('shop')) ?>">فروشگاه</a>
             <button class="nav-toggle" id="nav-toggle" type="button"
                     aria-expanded="false" aria-controls="main-nav" aria-label="باز و بستن منو">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <line x1="4" y1="7" x2="20" y2="7"/>
-                    <line x1="4" y1="12" x2="20" y2="12"/>
-                    <line x1="4" y1="17" x2="20" y2="17"/>
-                </svg>
+                <i data-lucide="menu" aria-hidden="true"></i>
             </button>
         </div>
     </div>
@@ -176,11 +170,11 @@ $navItems = [
             <div>
                 <h3>ارتباط با مرکز</h3>
                 <ul class="footer-list">
-                    <li>📍 <?= e($address) ?></li>
-                    <li>📞 <a href="tel:<?= e($tel1) ?>" dir="ltr"><?= e($phone1) ?></a></li>
-                    <li>📞 <a href="tel:<?= e($tel2) ?>" dir="ltr"><?= e($phone2) ?></a></li>
-                    <li>✉️ <a href="mailto:<?= e($email) ?>" dir="ltr"><?= e($email) ?></a></li>
-                    <li>📷 <a href="<?= e($instagramUrl) ?>" rel="noopener noreferrer" target="_blank"><?= e($instagramHandle) ?></a></li>
+                    <li><i data-lucide="map-pin" aria-hidden="true"></i> <?= e($address) ?></li>
+                    <li><i data-lucide="phone" aria-hidden="true"></i> <a href="tel:<?= e($tel1) ?>" dir="ltr"><?= e($phone1) ?></a></li>
+                    <li><i data-lucide="phone" aria-hidden="true"></i> <a href="tel:<?= e($tel2) ?>" dir="ltr"><?= e($phone2) ?></a></li>
+                    <li><i data-lucide="mail" aria-hidden="true"></i> <a href="mailto:<?= e($email) ?>" dir="ltr"><?= e($email) ?></a></li>
+                    <li><i data-lucide="instagram" aria-hidden="true"></i> <a href="<?= e($instagramUrl) ?>" rel="noopener noreferrer" target="_blank"><?= e($instagramHandle) ?></a></li>
                 </ul>
             </div>
         </div>
@@ -200,6 +194,7 @@ $navItems = [
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 <script src="<?= e(asset('assets/js/main.js')) ?>" defer></script>
 </body>
 </html>
