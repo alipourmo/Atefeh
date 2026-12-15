@@ -67,14 +67,29 @@ final class HomeController extends Controller
         $meta->canonical('/');
         $meta->type = 'website';
 
+        $stats = Settings::get('stats_json', []) ?: [];
+        $stats = array_values(array_filter($stats, static fn (array $stat): bool =>
+            !str_contains((string) ($stat['label'] ?? ''), 'فعالیت مرکز آغاز شده است')
+        ));
+        foreach ($stats as &$stat) {
+            if (str_contains((string) ($stat['label'] ?? ''), 'سال تجربه')) {
+                $stat['value'] = '۹+';
+                $stat['prefix'] = 'بیش از';
+            }
+        }
+        unset($stat);
+
+        $aboutIntro = (string) Settings::get('about_intro', '');
+        $aboutIntro = str_replace(['بیش از ۸ سال', 'بیش از هشت سال'], ['بیش از ۹ سال', 'بیش از نه سال'], $aboutIntro);
+
         return $this->view('pages/home', [
             'meta' => $meta,
             'siteName' => $siteName,
             'heroTitle' => (string) Settings::get('hero_title', 'هر توانایی، فرصتی برای شکوفایی'),
             'heroText' => (string) Settings::get('hero_text', ''),
             'heroImage' => (string) Settings::get('hero_image', ''),
-            'stats' => Settings::get('stats_json', []) ?: [],
-            'aboutIntro' => (string) Settings::get('about_intro', ''),
+            'stats' => $stats,
+            'aboutIntro' => $aboutIntro,
             'services' => $services,
             'gallery' => $gallery,
             'products' => $products,
