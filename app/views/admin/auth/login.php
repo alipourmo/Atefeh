@@ -11,7 +11,7 @@ use App\Core\Meta;
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>ورود مدیر | مرکز عاطفه</title>
-    <link rel="icon" href="<?= e(url('assets/img/favicon.svg')) ?>" type="image/svg+xml">
+    <link rel="icon" href="<?= e(url('assets/img/favicon-32.png')) ?>" type="image/png" sizes="32x32">
     <link rel="stylesheet" href="<?= e(asset('assets/css/main.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('assets/css/admin.css')) ?>">
 </head>
@@ -19,7 +19,7 @@ use App\Core\Meta;
 <div class="login-page">
     <div class="login-card">
         <a class="brand" href="<?= e(url('')) ?>">
-            <img src="<?= e(url('assets/img/logo.svg')) ?>" alt="" width="52" height="52">
+            <img src="<?= e(url('assets/img/logo.png')) ?>" alt="" width="52" height="52">
         </a>
         <h1>ورود به پنل مدیریت</h1>
         <p class="text-center text-muted" style="font-size:var(--fs-sm);margin-bottom:var(--sp-6)">

@@ -48,7 +48,7 @@ if (($user['role'] ?? '') === 'admin') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title><?= e($meta->title !== '' ? $meta->title . ' | پنل مدیریت' : 'پنل مدیریت') ?></title>
-    <link rel="icon" href="<?= e(url('assets/img/favicon.svg')) ?>" type="image/svg+xml">
+    <link rel="icon" href="<?= e(url('assets/img/favicon-32.png')) ?>" type="image/png" sizes="32x32">
     <link rel="stylesheet" href="<?= e(asset('assets/css/main.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('assets/css/admin.css')) ?>">
 </head>
@@ -56,7 +56,7 @@ if (($user['role'] ?? '') === 'admin') {
 <div class="admin-shell">
     <aside class="admin-sidebar" id="admin-sidebar">
         <a class="brand" href="<?= e(url('')) ?>" target="_blank" rel="noopener">
-            <img src="<?= e(url('assets/img/logo.svg')) ?>" alt="" width="38" height="38">
+            <img src="<?= e(url('assets/img/logo.png')) ?>" alt="" width="38" height="38">
             <span class="brand-text">
                 <span class="brand-name">مرکز عاطفه</span>
                 <span class="brand-sub">پنل مدیریت</span>

@@ -226,6 +226,8 @@ const server = http.createServer((req, res) => {
     });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-    console.log(`PHP gateway listening on http://0.0.0.0:${PORT} (php-wasm via ${PHP})`);
+// Dual-stack: '::' with ipv6Only:false accepts both IPv6 (::1 / localhost)
+// and IPv4 (0.0.0.0) connections — required for the preview proxy.
+server.listen(PORT, '::', { ipv6Only: false }, () => {
+    console.log(`PHP gateway listening on http://[::]:${PORT} (php-wasm via ${PHP})`);
 });

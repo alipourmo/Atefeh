@@ -29,7 +29,7 @@ $instagramHandle = (string) Settings::get('contact_instagram', '');
 $address = (string) Settings::get('contact_address', '');
 
 $currentPath = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/';
-$logoUrl = url('assets/img/logo.svg');
+$logoUrl = url((string) (Settings::get('site_logo', '') ?: 'assets/img/logo.png'));
 
 /** @var callable $navActive */
 $navActive = static function (string $path) use ($currentPath): bool {
@@ -80,8 +80,8 @@ $navItems = [
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Icons / manifest -->
-    <link rel="icon" href="<?= e(url('assets/img/favicon.svg')) ?>" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="<?= e(url('assets/img/apple-touch-icon.svg')) ?>">
+    <link rel="icon" href="<?= e(url('assets/img/favicon-32.png')) ?>" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="<?= e(url('assets/img/apple-touch-icon.png')) ?>">
     <link rel="manifest" href="<?= e(url('site.webmanifest')) ?>">
 
     <!-- Styles -->

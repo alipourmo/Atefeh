@@ -65,7 +65,7 @@ final class Meta
             'name' => $siteName,
             'alternateName' => 'مرکز توانبخشی اتیسم عاطفه رفسنجان',
             'url' => url(''),
-            'logo' => url('assets/img/logo.svg'),
+            'logo' => url('assets/img/logo.png'),
             'email' => Settings::get('contact_email', ''),
             'telephone' => Settings::get('contact_phone1', ''),
             'address' => [

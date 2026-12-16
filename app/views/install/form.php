@@ -10,7 +10,7 @@ $old = $old ?? [];
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>نصب وب‌سایت مرکز عاطفه</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="stylesheet" href="/assets/css/main.css">
     <style>
         body { padding: 2rem 1rem; }
@@ -26,7 +26,7 @@ $old = $old ?? [];
 <body>
 <div class="install-card">
     <div class="text-center mb-8" style="margin-bottom:var(--sp-8)">
-        <img src="/assets/img/logo.svg" alt="" width="64" height="64" style="margin-inline:auto">
+        <img src="/assets/img/logo.png" alt="" width="64" height="64" style="margin-inline:auto">
         <h1 style="margin-top:var(--sp-4)">نصب وب‌سایت مرکز عاطفه</h1>
         <p class="text-muted">مرکز آموزشی توانبخشی اتیسم عاطفه رفسنجان — راه‌اندازی اولیه</p>
     </div>
