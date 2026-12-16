@@ -1,0 +1,52 @@
+# ------------------------------------------------------------------
+# Atefeh Autism Center — root .htaccess
+# مرکز آموزشی توانبخشی اتیسم عاطفه رفسنجان
+# Works on Apache 2.2+ and LiteSpeed (shared hosting compatible)
+# ------------------------------------------------------------------
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS when SSL is available (uncomment on production with SSL)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+    # Block access to sensitive application directories
+    RewriteRule ^(app|config|database|storage|tools|docs|bin|tests)(/|$) - [F,L]
+
+    # Block direct access to uploaded PHP/scripts (uploads hardening)
+    RewriteRule ^uploads/.*\.(php|phtml|php\d|phar|pl|py|cgi|sh|htaccess)$ - [F,L,NC]
+
+    # Block hidden files (.git, .env, etc.) except well-known
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Front controller: anything that is not a real file or directory
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# ---------------------------------------------
+# Security headers
+# ---------------------------------------------
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ---------------------------------------------
+# Do not serve backup / SQL files
+# ---------------------------------------------
+<FilesMatch "\.(sql|sqlite|sqlite3|md|log|ini|bak|old|env)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>
