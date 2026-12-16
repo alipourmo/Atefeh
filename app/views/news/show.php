@@ -33,7 +33,7 @@ $shareText = rawurlencode((string) $item['title'] . ' — ' . $shareUrl);
                 <span>🕐 <?= e((string) $item['event_time']) ?></span>
             <?php endif; ?>
             <?php if ($isEvent && !empty($item['location'])): ?>
-                <span>📍 <?= e((string) $item['location']) ?></span>
+                <span><i data-lucide="map-pin" aria-hidden="true"></i> <?= e((string) $item['location']) ?></span>
             <?php endif; ?>
             <?php if (!$isEvent && !empty($item['category_title'])): ?>
                 <span class="badge badge-blue"><?= e((string) $item['category_title']) ?></span>

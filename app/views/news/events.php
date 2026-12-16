@@ -56,7 +56,7 @@ $today = date('Y-m-d');
                                 <a href="<?= e(url('events/' . rawurlencode((string) $item['slug']))) ?>"><?= e((string) $item['title']) ?></a>
                             </h2>
                             <?php if ($item['location']): ?>
-                                <div class="card-meta">📍 <?= e((string) $item['location']) ?></div>
+                                <div class="card-meta"><i data-lucide="map-pin" aria-hidden="true"></i> <?= e((string) $item['location']) ?></div>
                             <?php endif; ?>
                             <p class="card-text"><?= e(excerpt_text((string) $item['excerpt'], 130)) ?></p>
                         </div>

@@ -25,7 +25,7 @@ use App\Core\View;
 
                 <?php if ($isPlaceholder): ?>
                     <div class="placeholder-notice" role="alert">
-                        ⚠️ <strong>اطلاعات مالی در انتظار تأیید مرکز است.</strong>
+                        <i data-lucide="alert-triangle" aria-hidden="true"></i> <strong>اطلاعات مالی در انتظار تأیید مرکز است.</strong>
                         شماره کارت و مشخصات حساب هنوز به‌صورت رسمی اعلام نشده و به‌جای آن مقدار موقت نمایش داده می‌شود.
                         تا پیش از اعلام رسمی، برای کمک نقدی حتماً با مرکز تماس بگیرید.
                     </div>
@@ -129,14 +129,14 @@ use App\Core\View;
         <div class="grid grid-2" style="align-items:start">
             <div>
                 <div class="contact-method">
-                    <span class="icon" aria-hidden="true">📍</span>
+                    <span class="icon" aria-hidden="true"><i data-lucide="map-pin" aria-hidden="true"></i></span>
                     <div>
                         <h3>آدرس مرکز</h3>
                         <p><?= e($address) ?></p>
                     </div>
                 </div>
                 <div class="contact-method" style="margin-top:var(--sp-4)">
-                    <span class="icon" aria-hidden="true">📞</span>
+                    <span class="icon" aria-hidden="true"><i data-lucide="phone" aria-hidden="true"></i></span>
                     <div>
                         <h3>تماس و هماهنگی</h3>
                         <p>

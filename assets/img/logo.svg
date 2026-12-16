@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="نشان مرکز اتیسم عاطفه رفسنجان">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff2926"/><stop offset="1" stop-color="#e60019"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7a00"/><stop offset="1" stop-color="#ff4b00"/></linearGradient>
+    <linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe500"/><stop offset="1" stop-color="#ffb900"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#63c500"/><stop offset="1" stop-color="#35a900"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1598f3"/><stop offset="1" stop-color="#0064d9"/></linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 139 C74 112 101 85 119 57" stroke="url(#red)" stroke-width="39"/>
+    <path d="M125 105 C143 73 159 42 180 18" stroke="url(#orange)" stroke-width="38"/>
+    <path d="M160 139 C188 111 211 85 236 65" stroke="url(#yellow)" stroke-width="37"/>
+    <path d="M181 169 C207 151 229 133 248 122" stroke="url(#green)" stroke-width="35"/>
+    <path d="M194 203 C219 192 238 183 253 176" stroke="url(#blue)" stroke-width="34"/>
+    <path d="M60 139 C27 168 22 210 49 236 C79 265 137 261 165 234 C187 213 185 178 166 158 C147 137 111 137 93 154 C78 168 79 190 95 202 C107 211 125 212 137 203"
+          stroke="url(#red)" stroke-width="39"/>
+    <path d="M54 154 C34 179 33 207 51 229" stroke="#ff5144" stroke-width="7" opacity=".8"/>
+    <path d="M79 149 C102 120 123 98 137 77" stroke="#ff4d26" stroke-width="6" opacity=".55"/>
+    <path d="M136 121 C155 91 169 63 187 44" stroke="#ff9a24" stroke-width="6" opacity=".55"/>
+    <path d="M171 150 C194 127 214 107 232 91" stroke="#fff04a" stroke-width="6" opacity=".6"/>
+    <path d="M194 178 C215 163 231 151 244 141" stroke="#83d22b" stroke-width="5" opacity=".55"/>
+    <path d="M206 211 C225 202 239 195 250 190" stroke="#3bafff" stroke-width="5" opacity=".55"/>
+  </g>
+</svg>
