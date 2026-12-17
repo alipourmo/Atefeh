@@ -36,7 +36,10 @@ final class Slug
         $n = 1;
         while (true) {
             $candidate = $n === 1 ? $base : $base . '-' . $n;
-            $sql = sprintf('SELECT COUNT(*) FROM "%s" WHERE "%s" = :s', $table, $column);
+            // Unquoted identifiers via Db::ident(): double quotes are treated
+            // as string literals by MySQL (1064 syntax error) — only SQLite
+            // accepts them. Unquoted words work on BOTH drivers.
+            $sql = sprintf('SELECT COUNT(*) FROM %s WHERE %s = :s', Db::ident($table), Db::ident($column));
             $params = ['s' => $candidate];
             if ($ignoreId !== null) {
                 $sql .= ' AND id <> :id';
