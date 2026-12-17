@@ -170,6 +170,10 @@ final class App
         $r->get('/robots.txt', [\App\Controllers\MetaController::class, 'robots']);
         $r->get('/feed.xml', [\App\Controllers\MetaController::class, 'feed']);
 
+        // Uploaded images — served by PHP so URLs never depend on the web
+        // server granting direct access to uploads/ (some hosts 403 it).
+        $r->get('/media/{path...}', [\App\Controllers\MediaController::class, 'show']);
+
         // Custom pages (slug catch-all — keep AFTER specific routes)
         $r->get('/p/{slug}', [\App\Controllers\PageController::class, 'show']);
 

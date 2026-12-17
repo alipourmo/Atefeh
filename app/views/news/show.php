@@ -45,7 +45,7 @@ $shareText = rawurlencode((string) $item['title'] . ' — ' . $shareUrl);
 <section class="section">
     <div class="container-narrow">
         <?php if (!empty($item['image'])): ?>
-            <img itemprop="image" src="<?= e(url((string) $item['image'])) ?>" alt="<?= e((string) $item['title']) ?>"
+            <img itemprop="image" src="<?= e(media_url((string) $item['image'])) ?>" alt="<?= e((string) $item['title']) ?>"
                  style="border-radius:var(--r-lg);margin-bottom:var(--sp-6)" width="800" height="450">
         <?php endif; ?>
 

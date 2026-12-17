@@ -47,7 +47,7 @@ if (!empty($product['price'])) {
             <div>
                 <div class="product-gallery-main" id="gallery-main">
                     <?php if ($images !== []): ?>
-                        <img src="<?= e(url($images[0])) ?>" alt="<?= e((string) $product['title']) ?>" width="600" height="600" id="gallery-main-img">
+                        <img src="<?= e(media_url($images[0])) ?>" alt="<?= e((string) $product['title']) ?>" width="600" height="600" id="gallery-main-img">
                     <?php else: ?>
                         <?= View::partial('partials/placeholder', ['label' => 'تصویر محصول', 'sub' => 'عکس واقعی محصول پس از بارگذاری در پنل مدیریت نمایش داده می‌شود.']) ?>
                     <?php endif; ?>
@@ -55,8 +55,8 @@ if (!empty($product['price'])) {
                 <?php if (count($images) > 1): ?>
                     <div class="product-thumbs" role="group" aria-label="تصاویر محصول">
                         <?php foreach ($images as $i => $img): ?>
-                            <button type="button" data-src="<?= e(url($img)) ?>" aria-current="<?= $i === 0 ? 'true' : 'false' ?>">
-                                <img src="<?= e(url($img)) ?>" alt="تصویر <?= e(fa_num((string) ($i + 1))) ?>" loading="lazy">
+                            <button type="button" data-src="<?= e(media_url($img)) ?>" aria-current="<?= $i === 0 ? 'true' : 'false' ?>">
+                                <img src="<?= e(media_url($img)) ?>" alt="تصویر <?= e(fa_num((string) ($i + 1))) ?>" loading="lazy">
                             </button>
                         <?php endforeach; ?>
                     </div>

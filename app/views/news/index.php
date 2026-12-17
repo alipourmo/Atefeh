@@ -45,7 +45,7 @@ use App\Core\View;
                     <article class="editorial-item">
                         <a class="card-media" href="<?= e(url('news/' . rawurlencode((string) $item['slug']))) ?>" tabindex="-1" aria-hidden="true">
                             <?php if ($item['image']): ?>
-                                <img src="<?= e(url((string) $item['image'])) ?>" alt="" loading="lazy" width="400" height="250">
+                                <img src="<?= e(media_url((string) $item['image'])) ?>" alt="" loading="lazy" width="400" height="250">
                             <?php else: ?>
                                 <?= View::partial('partials/placeholder', ['label' => '', 'sub' => '']) ?>
                             <?php endif; ?>

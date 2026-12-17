@@ -76,7 +76,7 @@ final class ArticlesController extends Controller
             'author' => ['@type' => 'Organization', 'name' => (string) ($article['author'] ?: \App\Core\Settings::get('site_name', ''))],
             'publisher' => ['@type' => 'Organization', 'name' => (string) \App\Core\Settings::get('site_name', '')],
             'mainEntityOfPage' => url('articles/' . $slug),
-        ] + ($article['image'] ? ['image' => [url((string) $article['image'])]] : []));
+        ] + ($article['image'] ? ['image' => [media_url((string) $article['image'])]] : []));
 
         return $this->view('articles/show', [
             'meta' => $meta,

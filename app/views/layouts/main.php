@@ -29,7 +29,7 @@ $instagramHandle = (string) Settings::get('contact_instagram', '');
 $address = (string) Settings::get('contact_address', '');
 
 $currentPath = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/') ?: '/';
-$logoUrl = url((string) (Settings::get('site_logo', '') ?: 'assets/img/logo.png'));
+$logoUrl = media_url((string) (Settings::get('site_logo', '') ?: 'assets/img/logo.png'));
 
 /** @var callable $navActive */
 $navActive = static function (string $path) use ($currentPath): bool {

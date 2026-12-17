@@ -36,7 +36,7 @@ $today = date('Y-m-d');
                     <article class="card news-card">
                         <div class="card-media">
                             <?php if ($item['image']): ?>
-                                <img src="<?= e(url((string) $item['image'])) ?>" alt="<?= e((string) $item['title']) ?>" loading="lazy" width="400" height="250">
+                                <img src="<?= e(media_url((string) $item['image'])) ?>" alt="<?= e((string) $item['title']) ?>" loading="lazy" width="400" height="250">
                             <?php else: ?>
                                 <?= View::partial('partials/placeholder', ['label' => 'رویداد', 'sub' => '']) ?>
                             <?php endif; ?>

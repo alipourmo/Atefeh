@@ -117,7 +117,7 @@ final class NewsController extends Controller
             'datePublished' => (string) $item['published_at'],
             'mainEntityOfPage' => url('news/' . $slug),
             'publisher' => ['@type' => 'Organization', 'name' => (string) \App\Core\Settings::get('site_name', '')],
-        ] + ($item['image'] ? ['image' => [url((string) $item['image'])]] : []));
+        ] + ($item['image'] ? ['image' => [media_url((string) $item['image'])]] : []));
 
         return $this->view('news/show', [
             'meta' => $meta,

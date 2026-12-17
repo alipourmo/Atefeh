@@ -33,12 +33,12 @@ use App\Core\View;
             <div class="gallery-grid">
                 <?php foreach ($items as $item): ?>
                     <button class="gallery-item" type="button"
-                            data-lightbox-src="<?= e(url((string) $item['media_url'])) ?>"
+                            data-lightbox-src="<?= e(media_url((string) $item['media_url'])) ?>"
                             data-lightbox-type="<?= e((string) $item['type']) ?>"
                             data-lightbox-caption="<?= e((string) ($item['caption'] ?: $item['title'])) ?>">
                         <?php $thumb = $item['thumb_url'] ?: $item['media_url']; ?>
                         <?php if ($thumb): ?>
-                            <img src="<?= e(url((string) $thumb)) ?>" alt="<?= e((string) $item['title']) ?>" loading="lazy" width="400" height="300">
+                            <img src="<?= e(media_url((string) $thumb)) ?>" alt="<?= e((string) $item['title']) ?>" loading="lazy" width="400" height="300">
                         <?php else: ?>
                             <?= View::partial('partials/placeholder', ['label' => (string) $item['title'], 'sub' => '']) ?>
                         <?php endif; ?>

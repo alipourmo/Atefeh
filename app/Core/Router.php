@@ -13,7 +13,9 @@ final class Router
     /** @param array{0:class-string,1:string} $handler */
     public function add(string $method, string $pattern, array $handler): void
     {
-        $regex = preg_replace('#\{([a-zA-Z_][a-zA-Z0-9_]*)\}#', '(?P<$1>[^/]+)', $pattern);
+        // Splat params first: {path...} matches multiple segments.
+        $regex = preg_replace('#\{([a-zA-Z_][a-zA-Z0-9_]*)\.\.\.\}#', '(?P<$1>.+)', $pattern);
+        $regex = preg_replace('#\{([a-zA-Z_][a-zA-Z0-9_]*)\}#', '(?P<$1>[^/]+)', $regex);
         $this->routes[] = [
             'method' => strtoupper($method),
             'pattern' => $pattern,

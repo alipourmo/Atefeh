@@ -97,7 +97,7 @@ use App\Core\CrudConfig;
                                     case 'media_url':
                                     case 'image':
                                         if (is_string($value) && $value !== '') {
-                                            $src = preg_match('#^https?://#', $value) ? $value : url($value);
+                                            $src = preg_match('#^https?://#', $value) ? $value : media_url($value);
                                             echo '<img class="thumb" src="' . e($src) . '" alt="" loading="lazy">';
                                         } else {
                                             echo '<span class="text-muted">—</span>';

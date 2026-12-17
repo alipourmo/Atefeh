@@ -24,7 +24,7 @@ $currency = (string) ($product['currency'] ?? 'IRR');
     <a class="card-media" href="<?= e(url('shop/product/' . rawurlencode($product['slug']))) ?>"
        aria-label="<?= e($product['title']) ?>">
         <?php if ($imagePath): ?>
-            <img src="<?= e(url((string) $imagePath)) ?>" alt="<?= e($product['title']) ?>" loading="lazy" width="400" height="400">
+            <img src="<?= e(media_url((string) $imagePath)) ?>" alt="<?= e($product['title']) ?>" loading="lazy" width="400" height="400">
         <?php else: ?>
             <?php echo \App\Core\View::partial('partials/placeholder', [
                 'label' => 'تصویر محصول',
