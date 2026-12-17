@@ -62,6 +62,27 @@ if (!function_exists('url')) {
     }
 }
 
+if (!function_exists('media_url')) {
+    /**
+     * Public URL for an uploaded file.
+     *
+     * Stored paths look like "uploads/2026/12/x.jpg". They are served
+     * through the /media/... PHP route so image URLs do NOT depend on the
+     * web server allowing direct access to the uploads/ directory (some
+     * shared hosts 403 it). Absolute URLs pass through untouched.
+     */
+    function media_url(string $path): string
+    {
+        if (preg_match('#^(https?:)?//#i', $path) || str_starts_with($path, 'data:')) {
+            return $path;
+        }
+        if (str_starts_with($path, 'uploads/')) {
+            return url('media/' . substr($path, strlen('uploads/')));
+        }
+        return url($path);
+    }
+}
+
 if (!function_exists('fa_num')) {
     /** Convert Latin digits to Persian digits. */
     function fa_num(string|int|float $value): string

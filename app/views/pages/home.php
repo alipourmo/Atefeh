@@ -47,7 +47,7 @@ $stats = $stats ?? [];
         </div>
         <div class="hero-media">
             <?php if ($heroImage !== ''): ?>
-                <img src="<?= e($heroImage) ?>" alt="مرکز آموزشی توانبخشی اتیسم عاطفه رفسنجان" width="640" height="480" fetchpriority="high">
+                <img src="<?= e(media_url((string) $heroImage)) ?>" alt="مرکز آموزشی توانبخشی اتیسم عاطفه رفسنجان" width="640" height="480" fetchpriority="high">
             <?php else: ?>
                 <?php echo \App\Core\View::partial('partials/placeholder', [
                     'label' => 'تصویر شاخص مرکز',
@@ -155,12 +155,12 @@ $stats = $stats ?? [];
             <div class="gallery-grid">
                 <?php foreach ($gallery as $item): ?>
                     <button class="gallery-item" type="button"
-                            data-lightbox-src="<?= e(url((string) $item['media_url'])) ?>"
+                            data-lightbox-src="<?= e(media_url((string) $item['media_url'])) ?>"
                             data-lightbox-type="<?= e((string) $item['type']) ?>"
                             data-lightbox-caption="<?= e((string) ($item['caption'] ?: $item['title'])) ?>">
                         <?php $thumb = $item['thumb_url'] ?: $item['media_url']; ?>
                         <?php if ($thumb): ?>
-                            <img src="<?= e(url((string) $thumb)) ?>" alt="<?= e((string) $item['title']) ?>" loading="lazy" width="400" height="300">
+                            <img src="<?= e(media_url((string) $thumb)) ?>" alt="<?= e((string) $item['title']) ?>" loading="lazy" width="400" height="300">
                         <?php else: ?>
                             <?php echo \App\Core\View::partial('partials/placeholder', ['label' => (string) $item['title'], 'sub' => '']); ?>
                         <?php endif; ?>
@@ -247,7 +247,7 @@ $stats = $stats ?? [];
                     <article class="card news-card">
                         <div class="card-media">
                             <?php if ($item['image']): ?>
-                                <img src="<?= e(url((string) $item['image'])) ?>" alt="<?= e($item['title']) ?>" loading="lazy" width="400" height="250">
+                                <img src="<?= e(media_url((string) $item['image'])) ?>" alt="<?= e($item['title']) ?>" loading="lazy" width="400" height="250">
                             <?php else: ?>
                                 <?php echo \App\Core\View::partial('partials/placeholder', ['label' => 'خبر مرکز', 'sub' => '']); ?>
                             <?php endif; ?>
@@ -275,7 +275,7 @@ $stats = $stats ?? [];
                                style="text-decoration:none">
                                 <div class="card-media">
                                     <?php if ($event['image']): ?>
-                                        <img src="<?= e(url((string) $event['image'])) ?>" alt="<?= e($event['title']) ?>" loading="lazy" width="400" height="250">
+                                        <img src="<?= e(media_url((string) $event['image'])) ?>" alt="<?= e($event['title']) ?>" loading="lazy" width="400" height="250">
                                     <?php else: ?>
                                         <?php echo \App\Core\View::partial('partials/placeholder', ['label' => 'رویداد', 'sub' => '']); ?>
                                     <?php endif; ?>
@@ -317,7 +317,7 @@ $stats = $stats ?? [];
                     <article class="card news-card">
                         <div class="card-media">
                             <?php if ($article['image']): ?>
-                                <img src="<?= e(url((string) $article['image'])) ?>" alt="<?= e($article['title']) ?>" loading="lazy" width="400" height="250">
+                                <img src="<?= e(media_url((string) $article['image'])) ?>" alt="<?= e($article['title']) ?>" loading="lazy" width="400" height="250">
                             <?php else: ?>
                                 <?php echo \App\Core\View::partial('partials/placeholder', ['label' => 'مقاله آموزشی', 'sub' => '']); ?>
                             <?php endif; ?>

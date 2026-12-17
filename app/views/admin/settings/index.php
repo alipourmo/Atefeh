@@ -68,7 +68,7 @@ $s = $settings;
             <div class="form-group">
                 <label class="form-label" for="s-logo">لوگو (جایگزین لوگوی پیش‌فرض)</label>
                 <?php if (!empty($s['site_logo'])): ?>
-                    <img class="image-preview" src="<?= e(url((string) $s['site_logo'])) ?>" alt="لوگوی فعلی">
+                    <img class="image-preview" src="<?= e(media_url((string) $s['site_logo'])) ?>" alt="لوگوی فعلی">
                 <?php endif; ?>
                 <input type="file" id="s-logo" name="site_logo" accept="image/*" style="font-size:var(--fs-sm)">
                 <span class="field-note">لوگوی رسمی دست چاپی (کف قرمز و انگشتان رنگی) را اینجا بارگذاری کنید؛ نسبت مربعی توصیه می‌شود.</span>
@@ -145,7 +145,7 @@ $s = $settings;
             <div class="form-group">
                 <label class="form-label" for="h-img">تصویر شاخص</label>
                 <?php if (!empty($s['hero_image'])): ?>
-                    <img class="image-preview" src="<?= e(url((string) $s['hero_image'])) ?>" alt="تصویر فعلی بنر">
+                    <img class="image-preview" src="<?= e(media_url((string) $s['hero_image'])) ?>" alt="تصویر فعلی بنر">
                     <div class="form-check" style="margin-top:var(--sp-2)">
                         <input type="checkbox" id="h-img-rm" name="hero_image_remove" value="1">
                         <label for="h-img-rm">حذف تصویر فعلی</label>

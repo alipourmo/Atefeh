@@ -178,7 +178,7 @@ final class ShopController extends Controller
             $ld['offers']['price'] = (string) (float) $product['price'];
         }
         if ($images !== []) {
-            $ld['image'] = array_map(static fn (string $p): string => url($p), array_values($images));
+            $ld['image'] = array_map(static fn (string $p): string => media_url($p), array_values($images));
         }
         $meta->jsonLd($ld);
 

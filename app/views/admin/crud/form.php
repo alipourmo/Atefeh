@@ -112,7 +112,7 @@ $val = static function (string $key, mixed $default = '') use ($data): mixed {
                         <label class="form-label" for="<?= e($inputId) ?>"><?= e($label) ?></label>
                         <?php if (is_string($value) && $value !== ''): ?>
                             <img class="image-preview" id="preview-<?= e($name) ?>"
-                                 src="<?= e(preg_match('#^https?://#', $value) ? $value : url($value)) ?>" alt="پیش‌نمایش">
+                                 src="<?= e(preg_match('#^https?://#', $value) ? $value : media_url($value)) ?>" alt="پیش‌نمایش">
                         <?php else: ?>
                             <img class="image-preview" id="preview-<?= e($name) ?>" alt="" hidden>
                         <?php endif; ?>
@@ -134,7 +134,7 @@ $val = static function (string $key, mixed $default = '') use ($data): mixed {
                             <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-3)">
                                 <?php foreach ($existingImages as $img): ?>
                                     <label style="font-size:var(--fs-xs);text-align:center">
-                                        <img src="<?= e(url($img)) ?>" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--c-border)">
+                                        <img src="<?= e(media_url($img)) ?>" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--c-border)">
                                         <br>
                                         <input type="checkbox" name="<?= e($name) ?>_remove[]" value="<?= e($img) ?>"> حذف
                                     </label>

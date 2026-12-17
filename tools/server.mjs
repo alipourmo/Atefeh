@@ -190,7 +190,9 @@ const server = http.createServer((req, res) => {
             try { fs.unlinkSync(hdrFile); } catch { /* fresh */ }
 
             const r = spawnSync(PHP, [GW], {
-                encoding: 'utf8',
+                // buffer (NOT utf8): responses include images — decoding
+                // stdout as UTF-8 corrupts binary bodies.
+                encoding: 'buffer',
                 maxBuffer: 256 * 1024 * 1024,
                 env: { ...process.env, RESP_HEADERS: hdrFile },
             });
@@ -214,11 +216,11 @@ const server = http.createServer((req, res) => {
                 headers['Set-Cookie'] = `atefeh_session=${headers['X-Session-Id']}; Path=/; HttpOnly; SameSite=Lax`;
                 delete headers['X-Session-Id'];
             }
-            if (r.stderr && r.stderr.trim()) {
-                console.error('[php-wasm]', r.stderr.trim().slice(0, 3000));
+            if (r.stderr && r.stderr.length) {
+                console.error('[php-wasm]', r.stderr.toString('utf8').trim().slice(0, 3000));
             }
             res.writeHead(status, headers);
-            res.end(r.stdout || '');
+            res.end(r.stdout || Buffer.alloc(0));
         } catch (e) {
             res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
             res.end('gateway exception: ' + (e && e.message));
