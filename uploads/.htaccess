@@ -8,6 +8,11 @@
 # ------------------------------------------------------------------
 Options -Indexes
 
+# Some shared hosts omit the MP4 MIME mapping; browsers need this for playback.
+<IfModule mod_mime.c>
+    AddType video/mp4 .mp4
+</IfModule>
+
 <FilesMatch "(?i)\.(php\d?|phtml|phar|pl|py|cgi|sh)$">
     <IfModule mod_authz_core.c>
         Require all denied

@@ -19,15 +19,31 @@
   var toggle = document.getElementById('nav-toggle');
   var nav = document.getElementById('main-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
+    function setMenuOpen(open) {
+      nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+      document.documentElement.classList.toggle('nav-open', open);
+
+      // Lucide replaces its placeholder with SVG, so rebuild it for the X/menu state.
+      var icon = document.createElement('i');
+      icon.setAttribute('data-lucide', open ? 'x' : 'menu');
+      icon.setAttribute('aria-hidden', 'true');
+      toggle.replaceChildren(icon);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    toggle.addEventListener('click', function () {
+      setMenuOpen(!nav.classList.contains('is-open'));
     });
-    // Close on Escape
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) { setMenuOpen(false); }
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) {
-        nav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
+        setMenuOpen(false);
         toggle.focus();
       }
     });
@@ -93,12 +109,34 @@
 
     var media;
     if (type === 'video') {
-      if (/\.(mp4|webm|ogg)$/i.test(src)) {
+      var videoPath = src;
+      try { videoPath = new URL(src, window.location.href).pathname; } catch (err) { /* keep raw URL */ }
+      var videoExt = (videoPath.match(/\.([a-z0-9]+)$/i) || [])[1];
+      if (/^(mp4|webm|ogg)$/i.test(videoExt || '')) {
         media = document.createElement('video');
-        media.src = src;
         media.controls = true;
         media.preload = 'metadata';
         media.setAttribute('playsinline', '');
+        media.setAttribute('aria-label', caption || 'ویدیو');
+        media.addEventListener('error', function () {
+          if (!lightboxContent || !lightbox.classList.contains('is-open')) { return; }
+          var error = document.createElement('p');
+          error.className = 'lightbox-caption';
+          error.textContent = 'ویدیو بارگذاری نشد. می‌توانید فایل را در صفحه‌ای جداگانه باز کنید.';
+          var directLink = document.createElement('a');
+          directLink.href = src;
+          directLink.target = '_blank';
+          directLink.rel = 'noopener noreferrer';
+          directLink.textContent = 'باز کردن فایل ویدیو';
+          directLink.className = 'lightbox-caption';
+          lightboxContent.appendChild(error);
+          lightboxContent.appendChild(directLink);
+        }, { once: true });
+        var source = document.createElement('source');
+        source.src = src;
+        source.type = videoExt.toLowerCase() === 'mp4' ? 'video/mp4' :
+          (videoExt.toLowerCase() === 'webm' ? 'video/webm' : 'video/ogg');
+        media.appendChild(source);
       } else {
         // External video URL (e.g. YouTube) — embed
         media = document.createElement('iframe');
@@ -117,6 +155,11 @@
       media.alt = caption || 'تصویر گالری';
     }
     lightboxContent.appendChild(media);
+    if (type === 'video' && media.tagName === 'VIDEO') {
+      media.load();
+      var playAttempt = media.play();
+      if (playAttempt && typeof playAttempt.catch === 'function') { playAttempt.catch(function () {}); }
+    }
 
     if (caption) {
       var cap = document.createElement('p');

@@ -122,7 +122,7 @@ $navItems = [
         <div class="header-actions">
             <a class="btn btn-primary btn-sm" href="<?= e(url('donation')) ?>">حمایت از ما</a>
             <button class="nav-toggle" id="nav-toggle" type="button"
-                    aria-expanded="false" aria-controls="main-nav" aria-label="باز و بستن منو">
+                    aria-expanded="false" aria-controls="main-nav" aria-label="باز کردن منو">
                 <i data-lucide="menu" aria-hidden="true"></i>
             </button>
         </div>
