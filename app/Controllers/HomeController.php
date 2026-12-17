@@ -88,6 +88,7 @@ final class HomeController extends Controller
             'heroTitle' => (string) Settings::get('hero_title', 'هر توانایی، فرصتی برای شکوفایی'),
             'heroText' => (string) Settings::get('hero_text', ''),
             'heroImage' => (string) Settings::get('hero_image', ''),
+            'heroVideo' => (string) Settings::get('hero_video', ''),
             'stats' => $stats,
             'aboutIntro' => $aboutIntro,
             'services' => $services,

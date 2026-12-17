@@ -20,7 +20,7 @@ $availabilityLabels = [
         ]); ?>
         <div style="display:flex;gap:var(--sp-5);align-items:center;flex-wrap:wrap">
             <?php if (!empty($business['logo'])): ?>
-                <img src="<?= e(url((string) $business['logo'])) ?>" alt="" width="72" height="72"
+                <img src="<?= e(media_url((string) $business['logo'])) ?>" alt="" width="72" height="72"
                      style="width:72px;height:72px;object-fit:cover;border-radius:var(--r-md)">
             <?php endif; ?>
             <div>

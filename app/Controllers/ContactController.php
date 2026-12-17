@@ -47,11 +47,6 @@ final class ContactController extends Controller
     {
         Csrf::check($request);
 
-        if ($request->str('website') !== '') {
-            flash('success', 'پیام شما با موفقیت ثبت شد؛ به‌زودی پاسخ می‌دهیم.');
-            return $this->redirect(url('contact'));
-        }
-
         $remaining = RateLimiter::attempt(
             'contact',
             $request->ip(),
@@ -72,14 +67,14 @@ final class ContactController extends Controller
             'body' => 'required|min:10|max:4000',
         ])) {
             $_SESSION['_errors'] = $v->errors();
-            $_SESSION['_old'] = array_filter($request->post, static fn ($k) => !in_array($k, ['_token', 'website'], true), ARRAY_FILTER_USE_KEY);
+            $_SESSION['_old'] = array_filter($request->post, static fn ($k) => $k !== '_token', ARRAY_FILTER_USE_KEY);
             flash('error', 'لطفاً خطاهای فرم را برطرف کنید.');
             return $this->redirect(url('contact'));
         }
 
         if ($request->str('phone') === '' && $request->str('email') === '') {
             $_SESSION['_errors'] = ['contact' => 'حداقل یکی از شماره تماس یا ایمیل را وارد کنید تا بتوانیم پاسخ دهیم.'];
-            $_SESSION['_old'] = array_filter($request->post, static fn ($k) => !in_array($k, ['_token', 'website'], true), ARRAY_FILTER_USE_KEY);
+            $_SESSION['_old'] = array_filter($request->post, static fn ($k) => $k !== '_token', ARRAY_FILTER_USE_KEY);
             flash('error', 'لطفاً خطاهای فرم را برطرف کنید.');
             return $this->redirect(url('contact'));
         }

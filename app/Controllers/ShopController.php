@@ -203,11 +203,6 @@ final class ShopController extends Controller
             $this->notFound();
         }
 
-        // Honeypot — bots fill hidden fields
-        if ($request->str('website') !== '') {
-            return $this->redirect(url('shop/product/' . rawurlencode($slug)));
-        }
-
         $remaining = RateLimiter::attempt('order', $request->ip(), (int) config('security.form_max_attempts', 6), (int) config('security.form_window_minutes', 30));
         if ($remaining !== null && $remaining < 1) {
             flash('error', 'تعداد درخواست‌ها بیش از حد مجاز است؛ لطفاً کمی بعد دوباره تلاش کنید یا با مرکز تماس بگیرید.');

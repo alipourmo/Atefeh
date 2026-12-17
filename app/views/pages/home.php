@@ -12,30 +12,6 @@ $stats = $stats ?? [];
 ?>
 <?php // ================= HERO ================= ?>
 <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-figure" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <defs>
-                <pattern id="hero-iso" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-                    <path d="M0 0v34M0 0h34" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/>
-                </pattern>
-                <linearGradient id="hero-fade" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stop-color="#fff" stop-opacity="0.9"/>
-                    <stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/>
-                    <stop offset="1" stop-color="#fff" stop-opacity="0.05"/>
-                </linearGradient>
-                <mask id="hero-mask">
-                    <rect width="1200" height="700" fill="url(#hero-fade)"/>
-                </mask>
-            </defs>
-            <rect width="1200" height="700" fill="url(#hero-iso)" mask="url(#hero-mask)" opacity="0.35"/>
-            <g fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.9" opacity="0.5">
-                <circle cx="90" cy="640" r="70"/>
-                <circle cx="90" cy="640" r="115"/>
-                <circle cx="90" cy="640" r="160"/>
-                <circle cx="90" cy="640" r="205"/>
-            </g>
-        </svg>
-    </div>
     <div class="container hero-inner">
         <div>
             <h1 id="hero-title"><?= e($heroTitle) ?></h1>
@@ -54,6 +30,12 @@ $stats = $stats ?? [];
                     'sub' => 'عکس واقعی فعالیت‌های مرکز اینجا قرار می‌گیرد؛ از پنل مدیریت بارگذاری کنید.',
                     'dark' => true,
                 ]); ?>
+            <?php endif; ?>
+            <?php if ($heroVideo !== ''): ?>
+                <button type="button" class="hero-play" data-video="<?= e($heroVideo) ?>"
+                        aria-label="پخش ویدیوی معرفی مرکز">
+                    <i data-lucide="play" aria-hidden="true"></i>
+                </button>
             <?php endif; ?>
         </div>
     </div>

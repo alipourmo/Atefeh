@@ -18,7 +18,7 @@ $activityColors = [
 
 <section class="section">
     <div class="container">
-        <div class="grid grid-2" style="align-items:start">
+        <div class="split split-2">
             <div>
                 <h2>معرفی انجمن</h2>
                 <p style="font-size:var(--fs-lg)"><?= e($intro1) ?></p>
@@ -28,7 +28,7 @@ $activityColors = [
                     انجمن بیشتر بر فعالیت‌های اجتماعی، فرهنگی و حمایتی و مرکز بر خدمات آموزشی و توان‌بخشی تمرکز دارد.
                 </div>
             </div>
-            <div class="panel" style="margin:0">
+            <div class="panel split-side" style="margin:0">
                 <h2>زمینه‌های فعالیت انجمن</h2>
                 <div class="fields-grid" style="grid-template-columns:1fr 1fr">
                     <?php foreach ($fields as $i => $field): ?>
@@ -92,9 +92,6 @@ $activityColors = [
 
         <form method="post" action="<?= e(url('association/membership')) ?>" class="panel" style="margin:0" novalidate>
             <?= csrf_field() ?>
-            <div class="honeypot" aria-hidden="true" style="position:absolute;left:-9999px">
-                <label>وب‌سایت<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-            </div>
 
             <?php if (!empty($errors)): ?>
                 <div class="alert alert-error" role="alert">

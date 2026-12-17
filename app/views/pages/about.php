@@ -20,7 +20,7 @@ $timeline = [
 
 <section class="section">
     <div class="container">
-        <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:var(--sp-10)">
+        <div class="split">
             <div>
                 <h2>معرفی رسمی مرکز</h2>
                 <p class="prose" style="font-size:var(--fs-lg)"><?= e($intro) ?></p>
@@ -48,7 +48,7 @@ $timeline = [
                 </ul>
             </div>
 
-            <aside>
+            <aside class="split-side">
                 <div class="donation-item" style="position:sticky;top:calc(var(--header-h) + 1rem)">
                     <h3 style="border-color:var(--c-red)">مأموریت</h3>
                     <p class="text-muted" style="font-size:var(--fs-sm)"><?= e($mission) ?></p>

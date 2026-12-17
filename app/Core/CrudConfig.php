@@ -47,7 +47,7 @@ final class CrudConfig
                     'title' => ['type' => 'text', 'label' => 'عنوان خدمت', 'required' => true, 'max' => 190],
                     'slug' => ['type' => 'slug', 'label' => 'نامک (URL)', 'hint' => 'خالی بگذارید تا از عنوان ساخته شود'],
                     'summary' => ['type' => 'textarea', 'label' => 'خلاصه (نمایش در فهرست)', 'max' => 500, 'rows' => 3],
-                    'body' => ['type' => 'rich', 'label' => 'متن کامل (HTML مجاز: p, h2, h3, ul, li, strong, em, a)', 'rows' => 12],
+                    'body' => ['type' => 'rich', 'label' => 'متن کامل', 'rows' => 12],
                     'methods' => ['type' => 'text', 'label' => 'متدهای درمانی (برای نمایش کنار متن)', 'max' => 500,
                         'note' => 'ABA، TEACCH، Floortime و CBT رویکردهای مستقل هستند؛ آن‌ها را هم‌دسته معرفی نکنید.'],
                     'icon' => ['type' => 'select', 'label' => 'آیکون', 'options' => [['hand', 'دست'], ['speech', 'گفتار'], ['brain', 'شناختی'], ['motion', 'حرکتی']]],

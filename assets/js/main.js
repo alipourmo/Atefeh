@@ -7,6 +7,14 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Hero video (popup) ---------------------------------- */
+  var heroPlay = document.querySelector('.hero-play');
+  if (heroPlay) {
+    heroPlay.addEventListener('click', function () {
+      openLightbox(heroPlay.getAttribute('data-video') || '', 'video', 'ویدیوی معرفی مرکز');
+    });
+  }
+
   /* ---------- Mobile navigation ---------------------------------- */
   var toggle = document.getElementById('nav-toggle');
   var nav = document.getElementById('main-nav');
@@ -174,23 +182,6 @@
     }, 8000);
   });
 
-  /* ---------- Hairline figure (hero) ------------------------------
-     Pointer parallax for the decorative line field. Fine pointers only,
-     never under prefers-reduced-motion; purely visual, aria-hidden. */
-  var heroEl = document.querySelector('.hero');
-  if (heroEl && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
-    heroEl.addEventListener('pointermove', function (e) {
-      var r = heroEl.getBoundingClientRect();
-      var x = ((e.clientX - r.left) / r.width - 0.5) * 16;
-      var y = ((e.clientY - r.top) / r.height - 0.5) * 12;
-      heroEl.style.setProperty('--fig-x', x.toFixed(1) + 'px');
-      heroEl.style.setProperty('--fig-y', y.toFixed(1) + 'px');
-    });
-    heroEl.addEventListener('pointerleave', function () {
-      heroEl.style.setProperty('--fig-x', '0px');
-      heroEl.style.setProperty('--fig-y', '0px');
-    });
-  }
 })();
 
 
