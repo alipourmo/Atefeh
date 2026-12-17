@@ -23,14 +23,14 @@ $shareText = rawurlencode((string) $item['title'] . ' — ' . $shareUrl);
         <div class="reading-meta">
             <?php if (!$isEvent && $item['published_at']): ?>
                 <time datetime="<?= e((string) $item['published_at']) ?>" itemprop="datePublished">
-                    📅 <?= e(to_fa_date((string) $item['published_at'])) ?>
+                    <i data-lucide="calendar" aria-hidden="true"></i> <?= e(to_fa_date((string) $item['published_at'])) ?>
                 </time>
             <?php endif; ?>
             <?php if ($isEvent && $item['event_date']): ?>
-                <span>📅 <?= e(to_fa_date((string) $item['event_date'])) ?></span>
+                <span><i data-lucide="calendar" aria-hidden="true"></i> <?= e(to_fa_date((string) $item['event_date'])) ?></span>
             <?php endif; ?>
             <?php if ($isEvent && !empty($item['event_time'])): ?>
-                <span>🕐 <?= e((string) $item['event_time']) ?></span>
+                <span><i data-lucide="clock" aria-hidden="true"></i> <?= e((string) $item['event_time']) ?></span>
             <?php endif; ?>
             <?php if ($isEvent && !empty($item['location'])): ?>
                 <span><i data-lucide="map-pin" aria-hidden="true"></i> <?= e((string) $item['location']) ?></span>

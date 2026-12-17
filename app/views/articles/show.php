@@ -23,7 +23,7 @@ $shareText = rawurlencode((string) $article['title'] . ' — ' . $shareUrl);
             <?php if (!empty($article['author'])): ?>
                 <span itemprop="author"><?= e((string) $article['author']) ?></span>
             <?php endif; ?>
-            <span>📖 زمان مطالعه: <?= e(fa_num((string) $readingMinutes)) ?> دقیقه</span>
+            <span><i data-lucide="book-open" aria-hidden="true"></i> زمان مطالعه: <?= e(fa_num((string) $readingMinutes)) ?> دقیقه</span>
         </div>
     </div>
 </section>

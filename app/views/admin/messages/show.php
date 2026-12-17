@@ -5,10 +5,10 @@
     <div class="panel">
         <h2><?= e((string) $row['subject']) ?></h2>
         <div class="reading-meta">
-            <span>👤 <?= e((string) $row['name']) ?></span>
-            <?php if ($row['phone']): ?><span dir="ltr">📞 <?= e((string) $row['phone']) ?></span><?php endif; ?>
-            <?php if ($row['email']): ?><span dir="ltr">✉️ <?= e((string) $row['email']) ?></span><?php endif; ?>
-            <span>📅 <?= e(to_fa_date((string) $row['created_at'], true)) ?></span>
+            <span><i data-lucide="user" aria-hidden="true"></i> <?= e((string) $row['name']) ?></span>
+            <?php if ($row['phone']): ?><span dir="ltr"><i data-lucide="phone" aria-hidden="true"></i> <?= e((string) $row['phone']) ?></span><?php endif; ?>
+            <?php if ($row['email']): ?><span dir="ltr"><i data-lucide="mail" aria-hidden="true"></i> <?= e((string) $row['email']) ?></span><?php endif; ?>
+            <span><i data-lucide="calendar" aria-hidden="true"></i> <?= e(to_fa_date((string) $row['created_at'], true)) ?></span>
             <?php if (!empty($row['ip'])): ?><span dir="ltr" class="text-muted">IP: <?= e((string) $row['ip']) ?></span><?php endif; ?>
         </div>
         <div style="white-space:pre-wrap;background:var(--c-ivory);padding:var(--sp-5);border-radius:var(--r-md);line-height:2.1"><?= e((string) $row['body']) ?></div>
@@ -31,11 +31,11 @@
 
         <?php if ($row['phone']): ?>
             <a class="btn btn-secondary btn-block" style="margin-top:var(--sp-3)"
-               href="tel:<?= e(en_num((string) $row['phone'])) ?>">📞 تماس با فرستنده</a>
+               href="tel:<?= e(en_num((string) $row['phone'])) ?>"><i data-lucide="phone" aria-hidden="true"></i> تماس با فرستنده</a>
         <?php endif; ?>
         <?php if ($row['email']): ?>
             <a class="btn btn-secondary btn-block" style="margin-top:var(--sp-3)"
-               href="mailto:<?= e((string) $row['email']) ?>">✉️ پاسخ از طریق ایمیل</a>
+               href="mailto:<?= e((string) $row['email']) ?>"><i data-lucide="mail" aria-hidden="true"></i> پاسخ از طریق ایمیل</a>
         <?php endif; ?>
         <a class="btn btn-secondary btn-block" style="margin-top:var(--sp-3)" href="<?= e(url('admin/messages')) ?>">بازگشت به فهرست</a>
     </aside>

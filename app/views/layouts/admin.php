@@ -15,30 +15,30 @@ $path = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '/admin', PHP_URL_PATH) ?: '/
 
 $nav = [
     ['section' => 'کلی'],
-    ['/admin', '📊 داشبورد', fn (string $p): bool => $p === '/admin'],
+    ['/admin', 'layout-dashboard', 'داشبورد', fn (string $p): bool => $p === '/admin'],
     ['section' => 'محتوا'],
-    ['/admin/news', '📰 اخبار', fn (string $p): bool => str_starts_with($p, '/admin/news')],
-    ['/admin/events', '📅 رویدادها', fn (string $p): bool => str_starts_with($p, '/admin/events')],
-    ['/admin/articles', '📝 مقالات', fn (string $p): bool => str_starts_with($p, '/admin/articles')],
-    ['/admin/pages', '📄 صفحات', fn (string $p): bool => str_starts_with($p, '/admin/pages')],
-    ['/admin/gallery', '🖼️ گالری', fn (string $p): bool => str_starts_with($p, '/admin/gallery')],
+    ['/admin/news', 'newspaper', 'اخبار', fn (string $p): bool => str_starts_with($p, '/admin/news')],
+    ['/admin/events', 'calendar-days', 'رویدادها', fn (string $p): bool => str_starts_with($p, '/admin/events')],
+    ['/admin/articles', 'file-text', 'مقالات', fn (string $p): bool => str_starts_with($p, '/admin/articles')],
+    ['/admin/pages', 'layout-template', 'صفحات', fn (string $p): bool => str_starts_with($p, '/admin/pages')],
+    ['/admin/gallery', 'images', 'گالری', fn (string $p): bool => str_starts_with($p, '/admin/gallery')],
     ['section' => 'خدمات و فروشگاه'],
-    ['/admin/services', '🏥 خدمات', fn (string $p): bool => str_starts_with($p, '/admin/services')],
-    ['/admin/products', '🛍️ محصولات', fn (string $p): bool => str_starts_with($p, '/admin/products')],
-    ['/admin/businesses', '🏪 کسب‌وکارها', fn (string $p): bool => str_starts_with($p, '/admin/businesses')],
-    ['/admin/categories', '🗂️ دسته‌بندی‌ها', fn (string $p): bool => str_starts_with($p, '/admin/categories')],
-    ['/admin/news_categories', '🏷️ دسته اخبار', fn (string $p): bool => str_starts_with($p, '/admin/news_categories')],
+    ['/admin/services', 'stethoscope', 'خدمات', fn (string $p): bool => str_starts_with($p, '/admin/services')],
+    ['/admin/products', 'shopping-bag', 'محصولات', fn (string $p): bool => str_starts_with($p, '/admin/products')],
+    ['/admin/businesses', 'store', 'کسب‌وکارها', fn (string $p): bool => str_starts_with($p, '/admin/businesses')],
+    ['/admin/categories', 'folder-tree', 'دسته‌بندی‌ها', fn (string $p): bool => str_starts_with($p, '/admin/categories')],
+    ['/admin/news_categories', 'tag', 'دسته اخبار', fn (string $p): bool => str_starts_with($p, '/admin/news_categories')],
     ['section' => 'تعامل'],
-    ['/admin/memberships', '🙋 درخواست‌های عضویت', fn (string $p): bool => str_starts_with($p, '/admin/memberships'), 'memberships'],
-    ['/admin/messages', '✉️ پیام‌ها', fn (string $p): bool => str_starts_with($p, '/admin/messages'), 'messages'],
+    ['/admin/memberships', 'user-plus', 'درخواست‌های عضویت', fn (string $p): bool => str_starts_with($p, '/admin/memberships'), 'memberships'],
+    ['/admin/messages', 'mail', 'پیام‌ها', fn (string $p): bool => str_starts_with($p, '/admin/messages'), 'messages'],
     ['section' => 'پیکربندی'],
-    ['/admin/settings', '⚙️ تنظیمات سایت', fn (string $p): bool => str_starts_with($p, '/admin/settings')],
+    ['/admin/settings', 'settings', 'تنظیمات سایت', fn (string $p): bool => str_starts_with($p, '/admin/settings')],
 ];
 if (($user['role'] ?? '') === 'admin') {
-    $nav[] = ['/admin/users', '👥 کاربران', fn (string $p): bool => str_starts_with($p, '/admin/users')];
-    $nav[] = ['/admin/profile', '🔐 پروفایل من', fn (string $p): bool => str_starts_with($p, '/admin/profile')];
+    $nav[] = ['/admin/users', 'users', 'کاربران', fn (string $p): bool => str_starts_with($p, '/admin/users')];
+    $nav[] = ['/admin/profile', 'key-round', 'پروفایل من', fn (string $p): bool => str_starts_with($p, '/admin/profile')];
 } else {
-    $nav[] = ['/admin/profile', '🔐 پروفایل من', fn (string $p): bool => str_starts_with($p, '/admin/profile')];
+    $nav[] = ['/admin/profile', 'key-round', 'پروفایل من', fn (string $p): bool => str_starts_with($p, '/admin/profile')];
 }
 ?>
 <!doctype html>
@@ -68,8 +68,9 @@ if (($user['role'] ?? '') === 'admin') {
                 <?php if (isset($entry['section'])): ?>
                     <span class="nav-section"><?= e($entry['section']) ?></span>
                 <?php else: ?>
-                    <?php [$href, $label, $activeFn, $countKey] = $entry + [null, null, null, null]; ?>
+                    <?php [$href, $icon, $label, $activeFn, $countKey] = $entry + [null, null, null, null, null]; ?>
                     <a href="<?= e(url(ltrim($href, '/'))) ?>" class="<?= $activeFn($path) ? 'is-active' : '' ?>">
+                        <i data-lucide="<?= e($icon) ?>" aria-hidden="true"></i>
                         <span><?= e($label) ?></span>
                         <?php if ($countKey && !empty($counts[$countKey])): ?>
                             <span class="count-badge"><?= e(fa_num((string) $counts[$countKey])) ?></span>
@@ -80,7 +81,7 @@ if (($user['role'] ?? '') === 'admin') {
         </nav>
 
         <div class="sidebar-footer">
-            <div>👤 <?= e($user['name'] ?? '') ?> — <?= ($user['role'] ?? '') === 'admin' ? 'مدیر کل' : 'ویرایشگر' ?></div>
+            <div><i data-lucide="user" aria-hidden="true"></i> <?= e($user['name'] ?? '') ?> — <?= ($user['role'] ?? '') === 'admin' ? 'مدیر کل' : 'ویرایشگر' ?></div>
             <form method="post" action="<?= e(url('admin/logout')) ?>">
                 <?= \App\Core\Csrf::field() ?>
                 <button type="submit">خروج از حساب</button>
@@ -91,7 +92,7 @@ if (($user['role'] ?? '') === 'admin') {
     <main class="admin-main">
         <div class="admin-topbar">
             <div style="display:flex;align-items:center;gap:var(--sp-3)">
-                <button class="admin-menu-toggle" type="button" id="admin-menu-toggle" aria-label="منو">☰ منو</button>
+                <button class="admin-menu-toggle" type="button" id="admin-menu-toggle" aria-label="منو"><i data-lucide="menu" aria-hidden="true"></i> منو</button>
                 <div>
                     <h1><?= e($meta->title) ?></h1>
                 </div>
@@ -112,6 +113,7 @@ if (($user['role'] ?? '') === 'admin') {
     </main>
 </div>
 
+<script src="<?= e(asset('assets/js/lucide.min.js')) ?>" defer></script>
 <script src="<?= e(asset('assets/js/main.js')) ?>" defer></script>
 <script src="<?= e(asset('assets/js/admin.js')) ?>" defer></script>
 </body>

@@ -45,7 +45,7 @@
 
         <?php if (!empty($row['phone'])): ?>
             <a class="btn btn-secondary btn-block" style="margin-top:var(--sp-3)"
-               href="tel:<?= e(en_num((string) $row['phone'])) ?>">📞 تماس با متقاضی</a>
+               href="tel:<?= e(en_num((string) $row['phone'])) ?>"><i data-lucide="phone" aria-hidden="true"></i> تماس با متقاضی</a>
         <?php endif; ?>
         <a class="btn btn-secondary btn-block" style="margin-top:var(--sp-3)" href="<?= e(url('admin/memberships')) ?>">بازگشت به فهرست</a>
 
