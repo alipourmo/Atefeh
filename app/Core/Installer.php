@@ -160,7 +160,14 @@ final class Installer
                 mkdir($abs, 0775, true);
             }
             $ht = $abs . '/.htaccess';
-            if (!is_file($ht)) {
+            $existing = is_file($ht) ? (string) file_get_contents($ht) : '';
+            if ($dir === 'uploads') {
+                // uploads must serve IMAGES, not deny everything. Refresh an
+                // old deny-all copy (it 403s every uploaded photo on Apache).
+                if (!str_contains($existing, '# Atefeh-uploads')) {
+                    file_put_contents($ht, self::uploadsHtaccess());
+                }
+            } elseif ($existing === '') {
                 file_put_contents($ht, "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
             }
         }
@@ -207,6 +214,46 @@ final class Installer
         }
         // Fallback: config flag
         return (bool) Config::get('app.installed', false);
+    }
+
+    /**
+     * Safe .htaccess for uploads/: images stay public, scripts never run.
+     * (A deny-all rule here 403s every uploaded photo on Apache/LiteSpeed.)
+     */
+    private static function uploadsHtaccess(): string
+    {
+        return <<<'HT'
+# ------------------------------------------------------------------
+# Atefeh — uploads directory
+# Atefeh-uploads
+#
+# Images (jpg/png/webp) must stay PUBLICLY readable — this file must
+# never deny all. The root .htaccess already blocks script extensions;
+# this is defense in depth for script execution only.
+# ------------------------------------------------------------------
+Options -Indexes
+
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pl|py|cgi|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<Files ".ht*">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</Files>
+
+HT;
     }
 
     /**
