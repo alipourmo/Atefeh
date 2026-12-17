@@ -194,7 +194,7 @@ $navItems = [
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+<script src="<?= e(asset('assets/js/lucide.min.js')) ?>" defer></script>
 <script src="<?= e(asset('assets/js/main.js')) ?>" defer></script>
 </body>
 </html>

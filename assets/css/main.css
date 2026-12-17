@@ -446,7 +446,15 @@ a:focus-visible, button:focus-visible {
   bottom: 0.15em;
   width: 5px;
   border-radius: var(--r-full);
-  background: var(--c-red);
+  /* Handprint ribbon: the five brand strokes as one precise hairline mark */
+  background: linear-gradient(
+    180deg,
+    #E83D36 0 20%,
+    #F28C28 20% 40%,
+    #F5C542 40% 60%,
+    #55A630 60% 80%,
+    #2878C7 80% 100%
+  );
 }
 .section-head .section-sub {
   margin: var(--sp-2) 0 0;
@@ -470,13 +478,34 @@ a:focus-visible, button:focus-visible {
   color: #fff;
   overflow: hidden;
 }
+
+/* Hairline figure: a fine isometric line field + palm-spiral rings that
+   drift a few pixels with the pointer (vanilla, disabled on touch and
+   when prefers-reduced-motion is set). Purely decorative. */
+.hero-figure {
+  position: absolute;
+  inset: -4%;
+  pointer-events: none;
+  transform: translate(var(--fig-x, 0px), var(--fig-y, 0px));
+  transition: transform 0.45s cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+.hero-figure svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@media (max-width: 900px) {
+  .hero-figure { display: none; }
+}
 .hero-inner {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: var(--sp-10);
   align-items: center;
   padding-block: var(--sp-20);
+  /* Hallmark floor: the hero fills its screen on desktop, never misses it */
   min-height: 480px;
+  min-height: clamp(480px, calc(100svh - 6rem), 760px);
 }
 .hero h1 {
   color: #fff;
@@ -680,7 +709,7 @@ a:focus-visible, button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #F7F8F9, #EDF0F2);
+  background: var(--c-gray);
 }
 .service-icon {
   width: 64px;
@@ -1026,11 +1055,25 @@ select.form-control {
 
 /* ---------- 17. Donation / callout -------------------------------------- */
 .donation-band {
-  background:
-    radial-gradient(1200px 400px at 85% -10%, rgba(232, 61, 54, 0.14), transparent 60%),
-    radial-gradient(900px 380px at 10% 110%, rgba(40, 120, 199, 0.12), transparent 60%),
-    var(--c-white);
+  position: relative;
+  background: var(--c-white);
   border-block: 1px solid var(--c-border);
+}
+/* Signature hairline: the handprint's five strokes, hard-stop (no blend) */
+.donation-band::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(
+    to left,
+    #E83D36 0 20%,
+    #F28C28 20% 40%,
+    #F5C542 40% 60%,
+    #55A630 60% 80%,
+    #2878C7 80% 100%
+  );
 }
 .donation-band .inner {
   text-align: center;
@@ -1474,8 +1517,9 @@ select.form-control {
 }
 
 
-/* Lucide icon system */
+/* Lucide icon system (covers both the pre-replacement <i> and the final <svg>) */
 [data-lucide],
+svg.lucide,
 .service-icon {
     display: inline-block;
     width: 1.15em;
