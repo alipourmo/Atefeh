@@ -56,15 +56,28 @@ final class Installer
             $log[] = 'Existing tables dropped (--force).';
         }
 
-        // Split on semicolons at end of statements (no procedures in schema)
-        $statements = array_filter(array_map('trim', explode(';', $sql)));
+        // Strip full-line SQL comments (--) BEFORE splitting on ';'.
+        // A statement preceded by a comment header must not be mistaken for a
+        // comment and skipped — that bug silently created ZERO tables on MySQL
+        // (every CREATE TABLE sat behind a "-- ---- users" style header).
+        $sql = (string) preg_replace('/^[ \t]*--.*$/m', '', $sql);
+        $statements = array_filter(
+            array_map('trim', explode(';', $sql)),
+            static fn (string $s): bool => $s !== ''
+        );
         foreach ($statements as $statement) {
-            if ($statement === '' || str_starts_with($statement, '--')) {
-                continue;
-            }
             $pdo->exec($statement);
         }
         $log[] = 'Schema applied (' . $driver . ').';
+
+        // Never continue (or write the lock) on an empty/partial database.
+        $missing = self::missingTables((string) file_get_contents($schemaFile));
+        if ($missing !== []) {
+            throw new \RuntimeException(
+                'جدول‌های زیر در پایگاه‌داده ساخته نشدند: ' . implode('، ', $missing)
+                . ' — دسترسی CREATE به کاربر دیتابیس و نام پایگاه‌داده را بررسی کنید.'
+            );
+        }
 
         // migrations record
         try {
@@ -194,6 +207,53 @@ final class Installer
         }
         // Fallback: config flag
         return (bool) Config::get('app.installed', false);
+    }
+
+    /**
+     * True when the core tables exist and the site can actually serve pages.
+     * Used to detect an interrupted/failed install (config says "installed"
+     * but the database is empty) and route visitors back to the installer
+     * instead of crashing on PDO "table not found".
+     */
+    public static function dbReady(): bool
+    {
+        static $ready = null;
+        if ($ready !== null) {
+            return $ready;
+        }
+        try {
+            Db::scalar('SELECT 1 FROM settings LIMIT 1');
+            Db::scalar('SELECT 1 FROM users LIMIT 1');
+            return $ready = true;
+        } catch (\Throwable) {
+            return $ready = false;
+        }
+    }
+
+    /**
+     * @return list<string> tables declared in the schema file that are missing from the DB
+     */
+    private static function missingTables(string $rawSql): array
+    {
+        preg_match_all(
+            '/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?([A-Za-z0-9_]+)`?/i',
+            $rawSql,
+            $m
+        );
+        $expected = array_values(array_unique($m[1]));
+        if ($expected === []) {
+            throw new \RuntimeException('Schema file contains no CREATE TABLE statements.');
+        }
+        try {
+            if (Db::driver() === 'sqlite') {
+                $existing = Db::pdo()->query("SELECT name FROM sqlite_master WHERE type='table'")->fetchAll(\PDO::FETCH_COLUMN);
+            } else {
+                $existing = Db::pdo()->query('SHOW TABLES')->fetchAll(\PDO::FETCH_COLUMN);
+            }
+        } catch (\Throwable $e) {
+            throw new \RuntimeException('اتصال به پایگاه‌داده برقرار نشد: ' . $e->getMessage(), 0, $e);
+        }
+        return array_values(array_diff($expected, $existing));
     }
 
     private static function generatePassword(): string

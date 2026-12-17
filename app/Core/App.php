@@ -37,6 +37,11 @@ final class App
         if (!Config::get('app.installed', false) && !$isInstall) {
             return Response::redirect('/install');
         }
+        // Installed but the database is incomplete (interrupted/failed install):
+        // repair via the installer instead of crashing on "table not found".
+        if (Config::get('app.installed', false) && !$isInstall && !Installer::dbReady()) {
+            return Response::redirect('/install');
+        }
 
         // Maintenance mode (admins can still access /admin).
         // The admin toggle lives in the settings table; the config file value
