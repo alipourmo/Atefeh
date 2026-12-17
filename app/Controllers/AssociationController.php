@@ -55,13 +55,6 @@ final class AssociationController extends Controller
     {
         Csrf::check($request);
 
-        if ($request->str('website') !== '') {
-            // honeypot — silently accept
-            flash('success', 'درخواست شما با موفقیت ثبت شد.');
-            unset($_SESSION['_old'], $_SESSION['_errors']);
-            return $this->redirect(url('association') . '#membership');
-        }
-
         $remaining = RateLimiter::attempt(
             'membership',
             $request->ip(),
@@ -98,7 +91,7 @@ final class AssociationController extends Controller
 
         if (!$valid) {
             $_SESSION['_errors'] = $v->errors();
-            $_SESSION['_old'] = array_filter($request->post, static fn ($k) => $k !== '_token' && $k !== 'website', ARRAY_FILTER_USE_KEY);
+            $_SESSION['_old'] = array_filter($request->post, static fn ($k) => $k !== '_token', ARRAY_FILTER_USE_KEY);
             flash('error', 'لطفاً خطاهای فرم را برطرف کنید.');
             return $this->redirect(url('association') . '#membership');
         }

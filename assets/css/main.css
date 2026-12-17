@@ -386,6 +386,9 @@ a:focus-visible, button:focus-visible {
 /* Mobile navigation */
 @media (max-width: 1023px) {
   .nav-toggle { display: inline-flex; }
+  /* Hamburger sits at the physical LEFT edge on mobile (RTL end) */
+  .header-inner { justify-content: space-between; }
+  .header-actions { margin-inline-start: auto; }
   .main-nav {
     position: fixed;
     inset: var(--header-h) 0 auto 0;
@@ -416,6 +419,24 @@ a:focus-visible, button:focus-visible {
   .header-actions .btn-donate-mobile { display: none; }
   /* Donate CTA lives in .header-actions on desktop — avoid a duplicate in the nav. */
   .nav-donate-item { display: none; }
+}
+
+/* Split layout: main column + side panel; on mobile the side panel
+   (mission/vision, association fields) stacks FIRST, then the content. */
+.split {
+  display: grid;
+  gap: var(--sp-10);
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+}
+.split-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1023px) {
+  .split,
+  .split-2 {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+  .split > .split-side { order: -1; }
 }
 
 /* ---------- 7. Sections ---------------------------------------------- */
@@ -479,24 +500,6 @@ a:focus-visible, button:focus-visible {
   overflow: hidden;
 }
 
-/* Hairline figure: a fine isometric line field + palm-spiral rings that
-   drift a few pixels with the pointer (vanilla, disabled on touch and
-   when prefers-reduced-motion is set). Purely decorative. */
-.hero-figure {
-  position: absolute;
-  inset: -4%;
-  pointer-events: none;
-  transform: translate(var(--fig-x, 0px), var(--fig-y, 0px));
-  transition: transform 0.45s cubic-bezier(0.2, 0.6, 0.3, 1);
-}
-.hero-figure svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-@media (max-width: 900px) {
-  .hero-figure { display: none; }
-}
 .hero-inner {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -536,6 +539,7 @@ a:focus-visible, button:focus-visible {
   border-color: #fff;
 }
 .hero-media {
+  position: relative;
   border-radius: var(--r-xl);
   overflow: hidden;
   box-shadow: var(--sh-3);
@@ -549,6 +553,26 @@ a:focus-visible, button:focus-visible {
   object-fit: cover;
 }
 .hero-media .placeholder-tile { height: 100%; }
+
+.hero-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 76px;
+  height: 76px;
+  border-radius: var(--r-full);
+  border: 0;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--c-navy);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--sh-3);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.hero-play:hover { background: #fff; transform: scale(1.06); }
+.hero-play svg { width: 34px; height: 34px; margin-inline-start: 4px; }
 
 @media (max-width: 900px) {
   .hero-inner {
@@ -567,7 +591,9 @@ a:focus-visible, button:focus-visible {
 }
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  /* auto-fit collapses unused tracks → any stat count stays centered */
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  justify-content: center;
   gap: var(--sp-4);
   padding-block: var(--sp-10);
 }

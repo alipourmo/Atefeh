@@ -154,6 +154,13 @@ $s = $settings;
                 <input type="file" id="h-img" name="hero_image" accept="image/*" style="font-size:var(--fs-sm)">
                 <span class="field-note">عکس واقعی فعالیت‌های مرکز توصیه می‌شود (حداکثر عرض ۱۹۲۰ پیکسل).</span>
             </div>
+            <div class="form-group">
+                <label class="form-label" for="h-video">ویدیوی شاخص (اختیاری)</label>
+                <input class="form-control" id="h-video" name="hero_video" dir="ltr"
+                       placeholder="https://example.com/video.mp4"
+                       value="<?= e((string) ($s['hero_video'] ?? '')) ?>">
+                <span class="field-note">آدرس مستقیم فایل mp4 یا لینک ویدیو؛ دکمهٔ پخش روی بنر هدر می‌آید و در پنجرهٔ بازشو پخش می‌شود. خالی بگذارید تا حذف شود.</span>
+            </div>
 
             <h2 style="margin-top:var(--sp-6)">بخش‌های فعال صفحه اصلی</h2>
             <div class="checkbox-grid">

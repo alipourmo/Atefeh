@@ -58,15 +58,11 @@ use App\Core\View;
                 </div>
 
                 <div class="map-box" style="margin-top:var(--sp-5)">
-                    <?php if ($mapQuery !== ''): ?>
-                        <iframe
-                            title="نقشه موقعیت مرکز"
-                            src="https://maps.google.com/maps?q=<?= rawurlencode($mapQuery) ?>&output=embed"
-                            width="100%" height="100%" style="border:0;display:block;min-height:260px"
-                            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-                    <?php else: ?>
-                        <?= View::partial('partials/placeholder', ['label' => 'نقشه مرکز', 'sub' => 'موقعیت از پنل مدیریت قابل تنظیم است.']) ?>
-                    <?php endif; ?>
+                    <iframe
+                        src="https://balad.ir/embed?p=PSIYQJ3J6DYI4w"
+                        title="مشاهده «مرکز اتیسم عاطفه رفسنجان» روی نقشه بلد"
+                        width="600" height="450" frameborder="0" style="border:0;display:block;width:100%;height:100%"
+                        loading="lazy" allowfullscreen aria-hidden="false" tabindex="0"></iframe>
                 </div>
             </div>
 
@@ -78,9 +74,6 @@ use App\Core\View;
 
                 <form method="post" action="<?= e(url('contact')) ?>" novalidate>
                     <?= csrf_field() ?>
-                    <div class="honeypot" aria-hidden="true" style="position:absolute;left:-9999px">
-                        <label>وب‌سایت<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-                    </div>
 
                     <?php if (!empty($errors)): ?>
                         <div class="alert alert-error" role="alert">

@@ -111,9 +111,6 @@ if (!empty($product['price'])) {
                     </p>
                     <form method="post" action="<?= e(url('shop/product/' . rawurlencode((string) $product['slug']) . '/order')) ?>">
                         <?= csrf_field() ?>
-                        <div class="honeypot" aria-hidden="true" style="position:absolute;left:-9999px">
-                            <label>وب‌سایت<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-                        </div>
                         <div class="form-row">
                             <div class="form-group">
                                 <label class="form-label" for="order-name">نام و نام خانوادگی <span class="req">*</span></label>

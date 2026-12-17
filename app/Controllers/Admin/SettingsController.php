@@ -83,7 +83,13 @@ final class SettingsController extends AdminController
                     break;
 
                 case 'home':
+                    $heroVideo = trim((string) ($request->post['hero_video'] ?? ''));
+                    if ($heroVideo !== '' && !preg_match('#^https?://#i', $heroVideo)) {
+                        // Validate FIRST so an invalid submit writes nothing.
+                        return $this->adminRedirect(url('admin/settings?tab=home'), 'error', 'آدرس ویدیو باید با http:// یا https:// شروع شود.');
+                    }
                     $this->saveSimple($request, ['hero_title', 'hero_text']);
+                    Settings::set('hero_video', $heroVideo);
                     Settings::set('home_products_enabled', ($request->post['home_products_enabled'] ?? null) ? '1' : '0');
                     Settings::set('home_gallery_enabled', ($request->post['home_gallery_enabled'] ?? null) ? '1' : '0');
                     Settings::set('home_news_enabled', ($request->post['home_news_enabled'] ?? null) ? '1' : '0');
