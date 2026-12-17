@@ -35,6 +35,14 @@ $old = $old ?? [];
         <div class="alert alert-error" role="alert"><?= e($error) ?></div>
     <?php endif; ?>
 
+    <?php if (!empty($repair)): ?>
+        <div class="alert" role="status">
+            نصب قبلی ناقص مانده است (جدول‌های پایگاه‌داده ساخته نشدند). اطلاعات زیر از تنظیمات فعلی پر شده؛
+            اگر رمز دیتابیس تغییری نکرده همان را <strong>خالی</strong> بگذارید و روی «شروع نصب» بزنید —
+            محتوا و حساب مدیر دوباره ساخته می‌شود.
+        </div>
+    <?php endif; ?>
+
     <form method="post" action="/install" id="install-form">
         <input type="hidden" name="_token" value="<?= e(\App\Core\Csrf::token()) ?>">
 
@@ -82,7 +90,13 @@ $old = $old ?? [];
                     <label class="form-label" for="db-pass">رمز عبور</label>
                     <input class="form-control" id="db-pass" name="db_pass" type="password" dir="ltr"
                            value="<?= e($old['db_pass'] ?? '') ?>" autocomplete="off">
-                    <span class="form-hint">اطلاعات دیتابیس معمولاً در پنل هاست (cPanel) قابل مشاهده است.</span>
+                    <span class="form-hint">
+                        <?php if (!empty($repair)): ?>
+                            اگر رمز دیتابیس تغییری نکرده، خالی بگذارید؛ همان رمز قبلی استفاده می‌شود.
+                        <?php else: ?>
+                            اطلاعات دیتابیس معمولاً در پنل هاست (cPanel) قابل مشاهده است.
+                        <?php endif; ?>
+                    </span>
                 </div>
             </div>
             <div class="field-note" id="sqlite-note">
