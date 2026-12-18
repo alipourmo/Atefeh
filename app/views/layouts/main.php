@@ -84,6 +84,11 @@ $navItems = [
     <link rel="apple-touch-icon" href="<?= e(url('assets/img/apple-touch-icon.png')) ?>">
     <link rel="manifest" href="<?= e(url('site.webmanifest')) ?>">
 
+    <!-- Google Fonts: Alan Sans; local Vazirmatn remains the Persian-glyph fallback. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Styles -->
     <link rel="preload" href="<?= e(url('assets/fonts/vazirmatn-arabic.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= e(asset('assets/css/main.css')) ?>">
