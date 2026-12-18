@@ -14,7 +14,7 @@ app/Core/            → هسته: مسیریابی، دیتابیس، نشست/
                        تنظیمات، تقویم جلالی، آپلود، ایمیل، سئو، CRUD پیکربندی‌محور
 app/Controllers/     → کنترلرهای عمومی و پنل مدیریت
 app/views/           → قالب‌ها (عمومی + مدیریت)
-assets/              → CSS/JS، فونت Vazirmatn، لوگوی SVG، OG
+assets/              → CSS/JS، fallback محلی Vazirmatn، لوگوی SVG، OG
 database/            → اسکیمای MySQL/SQLite، seed محتوا، ۳ مقاله
 config/              → config.example.php (کپی در نصب ساخته می‌شود)
 tools/               → تست تقویم جلالی + پل توسعه Node (فقط توسعه)

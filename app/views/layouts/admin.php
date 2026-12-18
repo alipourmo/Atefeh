@@ -49,6 +49,9 @@ if (($user['role'] ?? '') === 'admin') {
     <meta name="robots" content="noindex, nofollow">
     <title><?= e($meta->title !== '' ? $meta->title . ' | پنل مدیریت' : 'پنل مدیریت') ?></title>
     <link rel="icon" href="<?= e(url('assets/img/favicon-32.png')) ?>" type="image/png" sizes="32x32">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(asset('assets/css/main.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('assets/css/admin.css')) ?>">
 </head>

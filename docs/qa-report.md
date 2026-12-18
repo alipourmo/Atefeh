@@ -106,7 +106,7 @@
 
 ## ۶. عملکرد و سازگاری
 
-- ✅ فونت Vazirmatn به‌صورت محلی (woff2 متغیر + مجوز OFL-1.1 در `assets/fonts/`).
+- ✅ فونت Alan Sans از Google Fonts؛ فایل محلی Vazirmatn (woff2 متغیر + مجوز OFL-1.1 در `assets/fonts/`) برای fallback نویسه‌های فارسی.
 - ✅ بدون وابستگی Node در محیط اجرا؛ فقط PHP/SQLite-MySQL.
 - ✅ JS عمومی: ناوبری موبایل، لایت‌باکس، کپی شماره کارت، `data-confirm`.
 - ⚠️ JS پنل (`assets/js/admin.js`: پیش‌نامک، پیش‌نمایش تصویر، ردیف‌های پویا)
