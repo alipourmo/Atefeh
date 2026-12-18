@@ -4,7 +4,7 @@
    ===================================================================== */
 
 body.admin-body {
-  background: #F4F5F7;
+  background: var(--c-ivory);
   margin: 0;
   font-size: 15px;
 }
@@ -51,8 +51,8 @@ body.admin-body {
 }
 .admin-nav a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none; }
 .admin-nav a.is-active {
-  background: var(--c-red);
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-black);
   font-weight: 700;
 }
 .admin-nav .nav-section {
@@ -192,7 +192,7 @@ body.admin-body {
   position: sticky;
   top: 0;
 }
-.data-table tr:hover td { background: #FBFBFC; }
+.data-table tr:hover td { background: var(--c-ivory); }
 .data-table .row-actions {
   display: flex;
   gap: var(--sp-2);
@@ -240,8 +240,8 @@ body.admin-body {
   line-height: 1.8;
 }
 .field-note.warn {
-  background: #FCF3D9;
-  color: #6E5200;
+  background: var(--color-primary);
+  color: var(--color-black);
 }
 
 .image-preview {
@@ -268,7 +268,7 @@ body.admin-body {
   justify-content: center;
   padding: var(--sp-5);
   background:
-    radial-gradient(900px 400px at 90% -10%, rgba(232, 61, 54, 0.10), transparent 60%),
+    radial-gradient(900px 400px at 90% -10%, rgba(253, 68, 1, 0.10), transparent 60%),
     var(--c-ivory);
 }
 .login-card {
@@ -299,12 +299,12 @@ body.admin-body {
   border-radius: 50%;
   background: currentColor;
 }
-.chip-new { background: #E7F0FA; color: #17507F; }
-.chip-published { background: #E8F4E1; color: #2F5E1B; }
+.chip-new { background: var(--color-secondary); color: var(--color-black); }
+.chip-published { background: var(--color-grass); color: var(--color-black); }
 .chip-draft { background: var(--c-gray); color: var(--c-muted); }
-.chip-approved { background: #E8F4E1; color: #2F5E1B; }
-.chip-rejected { background: #FBE9E8; color: #9C211A; }
-.chip-reviewing { background: #FCF3D9; color: #6E5200; }
+.chip-approved { background: var(--color-grass); color: var(--color-black); }
+.chip-rejected { background: var(--color-accent); color: var(--color-black); }
+.chip-reviewing { background: var(--color-primary); color: var(--color-black); }
 .chip-read { background: var(--c-gray); color: var(--c-muted); }
 .chip-archived { background: var(--c-gray); color: var(--c-muted); }
 
