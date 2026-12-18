@@ -30,25 +30,38 @@
 
 /* ---------- 2. Tokens ------------------------------------------------ */
 :root {
-  /* Brand palette (from the visual identity guidelines) */
-  --c-red: #E83D36;          /* primary brand accent (decorative) */
-  --c-red-strong: #D22B20;   /* accessible red for small text on white (AA) */
-  --c-red-btn: #D22B20;      /* button background with white text (AA) */
-  --c-red-btn-hover: #B7241A;
-  --c-orange: #F28C28;
-  --c-yellow: #F5C542;
-  --c-green: #55A630;
-  --c-green-text: #3E7A22;   /* accessible green text on white */
-  --c-blue: #2878C7;         /* links / interactive (AA on white) */
-  --c-blue-hover: #1F63A8;
-  --c-navy: #243247;         /* primary text */
-  --c-ivory: #FAF9F6;        /* main background */
-  --c-gray: #F0F2F3;         /* secondary surfaces */
-  --c-white: #FFFFFF;
-  --c-border: #E2E5E8;
-  --c-border-strong: #C9CFD5;
-  --c-muted: #5A6472;        /* secondary text (AA on white & ivory) */
-  --c-focus: #1A73C7;
+  /* Requested brand palette */
+  --color-primary: #FDCB40;
+  --color-secondary: #006CFF;
+  --color-accent: #FD4401;
+  --color-pale-lemon: #FFF2B7;
+  --color-grass: #00B351;
+  --color-pink: #F780D4;
+  --color-teal: #04C6C5;
+  --color-purple: #A864FD;
+  --color-white: #FFFFFF;
+  --color-linen: #FFF6ED;
+  --color-black: #000000;
+
+  /* Accessible semantic aliases */
+  --c-red: var(--color-accent);
+  --c-red-strong: #B83600;   /* accent shade for readable text on light backgrounds */
+  --c-red-btn: var(--color-primary);
+  --c-red-btn-hover: #F2B900;
+  --c-orange: var(--color-accent);
+  --c-yellow: var(--color-primary);
+  --c-green: var(--color-grass);
+  --c-green-text: #006B32;
+  --c-blue: #005CE0;         /* contrast-safe text/link blue */
+  --c-blue-hover: #0055CC;
+  --c-navy: var(--color-black);
+  --c-ivory: var(--color-linen);
+  --c-gray: var(--color-pale-lemon);
+  --c-white: var(--color-white);
+  --c-border: #E8DED2;
+  --c-border-strong: #CFC2B3;
+  --c-muted: #5B5148;
+  --c-focus: var(--color-secondary);
 
   /* Typography */
   --font: 'Alan Sans', 'Vazirmatn', 'Segoe UI', Tahoma, Arial, sans-serif;
@@ -87,9 +100,9 @@
   --r-full: 999px;
 
   /* Shadows (subtle, used only when necessary) */
-  --sh-1: 0 1px 2px rgba(36, 50, 71, 0.06);
-  --sh-2: 0 4px 16px rgba(36, 50, 71, 0.08);
-  --sh-3: 0 12px 32px rgba(36, 50, 71, 0.12);
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --sh-2: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --sh-3: 0 12px 32px rgba(0, 0, 0, 0.12);
 
   /* Layout */
   --container: 1160px;
@@ -161,7 +174,7 @@ hr {
 }
 
 ::selection {
-  background: rgba(40, 120, 199, 0.18);
+  background: rgba(0, 108, 255, 0.18);
 }
 
 /* Focus — always visible for keyboard users */
@@ -260,9 +273,9 @@ a:focus-visible, button:focus-visible {
 
 .btn-primary {
   background: var(--c-red-btn);
-  color: #fff;
+  color: var(--color-black);
 }
-.btn-primary:hover { background: var(--c-red-btn-hover); color: #fff; }
+.btn-primary:hover { background: var(--c-red-btn-hover); color: var(--color-black); }
 
 .btn-secondary {
   background: var(--c-white);
@@ -279,7 +292,7 @@ a:focus-visible, button:focus-visible {
   background: var(--c-navy);
   color: #fff;
 }
-.btn-navy:hover { background: #16202f; color: #fff; }
+.btn-navy:hover { background: #1A1A1A; color: #fff; }
 
 .btn-outline {
   background: transparent;
@@ -300,7 +313,7 @@ a:focus-visible, button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 249, 246, 0.96);
+  background: rgba(255, 246, 237, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--c-border);
 }
@@ -472,14 +485,16 @@ a:focus-visible, button:focus-visible {
   bottom: 0.15em;
   width: 5px;
   border-radius: var(--r-full);
-  /* Handprint ribbon: the five brand strokes as one precise hairline mark */
+  /* Hairline ribbon cycling through the full supporting palette. */
   background: linear-gradient(
     180deg,
-    #E83D36 0 20%,
-    #F28C28 20% 40%,
-    #F5C542 40% 60%,
-    #55A630 60% 80%,
-    #2878C7 80% 100%
+    var(--color-accent) 0 14.3%,
+    var(--color-primary) 14.3% 28.6%,
+    var(--color-grass) 28.6% 42.9%,
+    var(--color-teal) 42.9% 57.2%,
+    var(--color-secondary) 57.2% 71.5%,
+    var(--color-purple) 71.5% 85.8%,
+    var(--color-pink) 85.8% 100%
   );
 }
 .section-head .section-sub {
@@ -499,7 +514,7 @@ a:focus-visible, button:focus-visible {
 .hero {
   position: relative;
   background:
-    linear-gradient(180deg, rgba(36, 50, 71, 0.82) 0%, rgba(36, 50, 71, 0.68) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.68) 100%),
     var(--c-navy);
   color: #fff;
   overflow: hidden;
@@ -548,7 +563,7 @@ a:focus-visible, button:focus-visible {
   border-radius: var(--r-xl);
   overflow: hidden;
   box-shadow: var(--sh-3);
-  background: #1b2534;
+  background: #000000;
   aspect-ratio: 4 / 3;
 }
 .hero-media img,
@@ -728,10 +743,10 @@ a:focus-visible, button:focus-visible {
   color: var(--c-navy);
   line-height: 1.8;
 }
-.badge-green { background: #E8F4E1; color: var(--c-green-text); }
-.badge-red { background: #FBE9E8; color: var(--c-red-strong); }
-.badge-blue { background: #E7F0FA; color: var(--c-blue-hover); }
-.badge-yellow { background: #FCF3D9; color: #7A5B00; }
+.badge-green { background: var(--color-grass); color: var(--color-black); }
+.badge-red { background: var(--color-accent); color: var(--color-black); }
+.badge-blue { background: var(--color-secondary); color: var(--color-black); }
+.badge-yellow { background: var(--color-primary); color: var(--color-black); }
 .badge-outline { background: transparent; border: 1px solid var(--c-border-strong); }
 
 /* ---------- 12. Services ----------------------------------------------- */
@@ -747,10 +762,10 @@ a:focus-visible, button:focus-visible {
   height: 64px;
   color: var(--c-navy);
 }
-.service-card:nth-child(1) .service-icon { color: var(--c-red); }
+.service-card:nth-child(1) .service-icon { color: var(--c-red-strong); }
 .service-card:nth-child(2) .service-icon { color: var(--c-blue); }
-.service-card:nth-child(3) .service-icon { color: var(--c-green-text); }
-.service-card:nth-child(4) .service-icon { color: var(--c-orange); }
+.service-card:nth-child(3) .service-icon { color: var(--color-purple); }
+.service-card:nth-child(4) .service-icon { color: var(--c-green-text); }
 
 /* ---------- 13. Gallery ------------------------------------------------- */
 .gallery-grid {
@@ -780,7 +795,7 @@ a:focus-visible, button:focus-visible {
   inset-inline: 0;
   bottom: 0;
   padding: var(--sp-6) var(--sp-3) var(--sp-3);
-  background: linear-gradient(transparent, rgba(20, 28, 40, 0.85));
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
   color: #fff;
   font-size: var(--fs-sm);
   text-align: start;
@@ -799,7 +814,7 @@ a:focus-visible, button:focus-visible {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(36, 50, 71, 0.75);
+  background: rgba(0, 0, 0, 0.75);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -810,7 +825,7 @@ a:focus-visible, button:focus-visible {
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: rgba(15, 20, 30, 0.92);
+  background: rgba(0, 0, 0, 0.92);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1022,7 +1037,7 @@ a:focus-visible, button:focus-visible {
 .form-control:focus {
   outline: none;
   border-color: var(--c-blue);
-  box-shadow: 0 0 0 3px rgba(40, 120, 199, 0.18);
+  box-shadow: 0 0 0 3px rgba(0, 108, 255, 0.18);
 }
 .form-control[aria-invalid='true'] {
   border-color: var(--c-red-strong);
@@ -1077,10 +1092,10 @@ select.form-control {
   line-height: 1.9;
   border: 1px solid transparent;
 }
-.alert-success { background: #E8F4E1; border-color: #CBE3BE; color: #2F5E1B; }
-.alert-error { background: #FBE9E8; border-color: #F3C6C3; color: #9C211A; }
-.alert-info { background: #E7F0FA; border-color: #C9DDF3; color: #17507F; }
-.alert-warning { background: #FCF3D9; border-color: #F0E0AC; color: #6E5200; }
+.alert-success { background: var(--color-grass); border-color: #007F3A; color: var(--color-black); }
+.alert-error { background: var(--color-accent); border-color: #B83600; color: var(--color-black); }
+.alert-info { background: var(--color-secondary); border-color: #0055CC; color: var(--color-black); }
+.alert-warning { background: var(--color-primary); border-color: #D7A700; color: var(--color-black); }
 
 .alert ul { margin: var(--sp-2) 0 0; }
 
@@ -1090,7 +1105,7 @@ select.form-control {
   background: var(--c-white);
   border-block: 1px solid var(--c-border);
 }
-/* Signature hairline: the handprint's five strokes, hard-stop (no blend) */
+/* Signature hairline: hard-stop bands from the requested palette (no blend). */
 .donation-band::before {
   content: '';
   position: absolute;
@@ -1099,11 +1114,13 @@ select.form-control {
   height: 3px;
   background: linear-gradient(
     to left,
-    #E83D36 0 20%,
-    #F28C28 20% 40%,
-    #F5C542 40% 60%,
-    #55A630 60% 80%,
-    #2878C7 80% 100%
+    var(--color-accent) 0 14.3%,
+    var(--color-primary) 14.3% 28.6%,
+    var(--color-grass) 28.6% 42.9%,
+    var(--color-teal) 42.9% 57.2%,
+    var(--color-secondary) 57.2% 71.5%,
+    var(--color-purple) 71.5% 85.8%,
+    var(--color-pink) 85.8% 100%
   );
 }
 .donation-band .inner {
@@ -1156,9 +1173,9 @@ select.form-control {
 }
 
 .placeholder-notice {
-  background: #FCF3D9;
-  border: 1px dashed #D9B84A;
-  color: #6E5200;
+  background: var(--color-primary);
+  border: 1px dashed var(--color-accent);
+  color: var(--color-black);
   border-radius: var(--r-md);
   padding: var(--sp-3) var(--sp-4);
   font-size: var(--fs-sm);
@@ -1339,7 +1356,7 @@ select.form-control {
   text-align: center;
   padding: var(--sp-5);
   background:
-    repeating-linear-gradient(45deg, #F1F3F4 0 14px, #EDEFF1 14px 28px);
+    repeating-linear-gradient(45deg, #FFF6ED 0 14px, #FFF2B7 14px 28px);
   color: var(--c-muted);
   font-size: var(--fs-sm);
   line-height: 1.8;
@@ -1347,7 +1364,7 @@ select.form-control {
 .placeholder-tile svg { width: 42px; height: 42px; opacity: 0.55; }
 .placeholder-tile strong { color: var(--c-navy); font-size: var(--fs-sm); }
 .placeholder-tile.on-dark {
-  background: repeating-linear-gradient(45deg, #2A3749 0 14px, #263244 14px 28px);
+  background: repeating-linear-gradient(45deg, #333333 0 14px, #1A1A1A 14px 28px);
   color: rgba(255, 255, 255, 0.75);
 }
 .placeholder-tile.on-dark strong { color: #fff; }

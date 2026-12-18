@@ -83,7 +83,7 @@ set_exception_handler(static function (Throwable $e): void {
     }
     $debug = App\Core\Config::get('app.debug', false);
     if ($debug) {
-        echo '<pre style="direction:ltr;text-align:left;font:14px monospace;padding:20px;background:#243247;color:#fff">'
+        echo '<pre style="direction:ltr;text-align:left;font:14px monospace;padding:20px;background:#000000;color:#fff">'
             . htmlspecialchars((string) $e, ENT_QUOTES, 'UTF-8') . '</pre>';
     } else {
         echo '<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>خطا</title>'
