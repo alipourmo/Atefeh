@@ -40,14 +40,16 @@ $navActive = static function (string $path) use ($currentPath): bool {
 };
 
 $navItems = [
-    ['/', 'خانه'],
-    ['/about', 'درباره مرکز'],
-    ['/services', 'خدمات توانبخشی'],
-    ['/shop', 'فروشگاه'],
-    ['/association', 'انجمن اتیسم'],
-    ['/news', 'اخبار و رویدادها'],
-    ['/articles', 'مقالات آموزشی'],
-    ['/contact', 'تماس با ما'],
+    ['type' => 'link', 'path' => '/', 'label' => 'خانه'],
+    ['type' => 'group', 'id' => 'nav-center', 'label' => 'مرکز', 'items' => [
+        ['/about', 'درباره مرکز'], ['/association', 'انجمن اتیسم'], ['/contact', 'تماس با ما'],
+    ]],
+    ['type' => 'group', 'id' => 'nav-services', 'label' => 'خدمات', 'items' => [
+        ['/services', 'خدمات توانبخشی'], ['/shop', 'فروشگاه'],
+    ]],
+    ['type' => 'group', 'id' => 'nav-learn', 'label' => 'دانش و رویدادها', 'items' => [
+        ['/news', 'اخبار و رویدادها'], ['/articles', 'مقالات آموزشی'],
+    ]],
 ];
 ?>
 <!doctype html>
@@ -105,17 +107,34 @@ $navItems = [
         <a class="brand" href="<?= e(url('')) ?>">
             <img src="<?= e($logoUrl) ?>" alt="لوگوی <?= e($shortName) ?>" width="44" height="44">
             <span class="brand-text">
-                <span class="brand-name">مرکز اتیسم عاطفه رفسنجان</span>
+                <span class="brand-name">مرکز اتیسم عاطفه</span>
+                <span class="brand-location">رفسنجان</span>
             </span>
         </a>
 
         <nav class="main-nav" id="main-nav" aria-label="منوی اصلی">
             <ul class="nav-list">
-                <?php foreach ($navItems as [$path, $label]): ?>
-                <li>
-                    <a href="<?= e(url(ltrim($path, '/'))) ?>"
-                       <?= $navActive($path) ? 'aria-current="page"' : '' ?>><?= e($label) ?></a>
-                </li>
+                <?php foreach ($navItems as $item): ?>
+                    <?php if ($item['type'] === 'link'): ?>
+                        <li>
+                            <a href="<?= e(url(ltrim($item['path'], '/'))) ?>"
+                               <?= $navActive($item['path']) ? 'aria-current="page"' : '' ?>><?= e($item['label']) ?></a>
+                        </li>
+                    <?php else: ?>
+                        <?php $groupActive = false; foreach ($item['items'] as [$groupPath, $groupLabel]) { if ($navActive($groupPath)) { $groupActive = true; break; } } ?>
+                        <li class="nav-dropdown<?= $groupActive ? ' is-active' : '' ?>">
+                            <button class="nav-dropdown-toggle" type="button"
+                                    aria-expanded="false" aria-controls="<?= e($item['id']) ?>">
+                                <?= e($item['label']) ?> <i data-lucide="chevron-down" aria-hidden="true"></i>
+                            </button>
+                            <ul class="nav-dropdown-menu" id="<?= e($item['id']) ?>">
+                                <?php foreach ($item['items'] as [$groupPath, $groupLabel]): ?>
+                                    <li><a href="<?= e(url(ltrim($groupPath, '/'))) ?>"
+                                           <?= $navActive($groupPath) ? 'aria-current="page"' : '' ?>><?= e($groupLabel) ?></a></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </li>
+                    <?php endif; ?>
                 <?php endforeach; ?>
                 <li class="nav-donate-item">
                     <a class="btn btn-primary btn-sm" href="<?= e(url('donation')) ?>"
@@ -144,10 +163,13 @@ $navItems = [
             <div>
                 <div class="footer-brand">
                     <img src="<?= e($logoUrl) ?>" alt="" width="48" height="48">
-                    <strong><?= e($siteName) ?></strong>
+                    <span class="footer-brand-text">
+                        <strong>مرکز اتیسم عاطفه</strong>
+                        <span class="footer-brand-location">رفسنجان</span>
+                    </span>
                 </div>
                 <p><?= e((string) Settings::get('footer_text', '')) ?></p>
-                <p style="opacity:.75">همراه خانواده‌ها در مسیر آموزش، توانمندسازی و ساختن فرصت‌های برابر.</p>
+                <p>همراه خانواده‌ها در مسیر آموزش، توانمندسازی و ساختن فرصت‌های برابر.</p>
             </div>
 
             <div>
@@ -178,7 +200,7 @@ $navItems = [
                     <li><i data-lucide="map-pin" aria-hidden="true"></i> <?= e($address) ?></li>
                     <li><i data-lucide="phone" aria-hidden="true"></i> <a href="tel:<?= e($tel1) ?>" dir="ltr"><?= e($phone1) ?></a></li>
                     <li><i data-lucide="phone" aria-hidden="true"></i> <a href="tel:<?= e($tel2) ?>" dir="ltr"><?= e($phone2) ?></a></li>
-                    <li><i data-lucide="mail" aria-hidden="true"></i> <a href="mailto:<?= e($email) ?>" dir="ltr"><?= e($email) ?></a></li>
+                    <li><?= \App\Core\View::partial('partials/email-icon') ?> <a href="mailto:<?= e($email) ?>" dir="ltr"><?= e($email) ?></a></li>
                     <li><i data-lucide="instagram" aria-hidden="true"></i> <a href="<?= e($instagramUrl) ?>" rel="noopener noreferrer" target="_blank"><?= e($instagramHandle) ?></a></li>
                 </ul>
             </div>

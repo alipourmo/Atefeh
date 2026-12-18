@@ -61,7 +61,7 @@ use App\Core\View;
                                 <a href="<?= e(url('news/' . rawurlencode((string) $item['slug']))) ?>"><?= e((string) $item['title']) ?></a>
                             </h2>
                             <p class="card-text"><?= e(excerpt_text((string) $item['excerpt'], 200)) ?></p>
-                            <a class="section-link" style="font-size:var(--fs-sm)" href="<?= e(url('news/' . rawurlencode((string) $item['slug']))) ?>">ادامه خبر ←</a>
+                            <a class="section-link" style="font-size:var(--fs-sm)" href="<?= e(url('news/' . rawurlencode((string) $item['slug']))) ?>">ادامه خبر <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
                         </div>
                     </article>
                 <?php endforeach; ?>

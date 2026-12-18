@@ -71,7 +71,7 @@ $stats = $stats ?? [];
                 <h2 id="about-title">درباره مرکز عاطفه رفسنجان</h2>
                 <p class="section-sub"><?= e($aboutIntro) ?></p>
             </div>
-            <a class="section-link" href="<?= e(url('about')) ?>">درباره مرکز بیشتر بدانید ←</a>
+            <a class="section-link" href="<?= e(url('about')) ?>">درباره مرکز بیشتر بدانید <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
         </div>
         <div class="grid grid-3">
             <div class="donation-item">
@@ -98,7 +98,7 @@ $stats = $stats ?? [];
                 <h2 id="services-title">خدمات توانبخشی</h2>
                 <p class="section-sub">چهار حوزه اصلی خدمات مرکز، متناسب با نیاز فردی هر کودک و با همکاری متخصصان.</p>
             </div>
-            <a class="section-link" href="<?= e(url('services')) ?>">مشاهده همه خدمات ←</a>
+            <a class="section-link" href="<?= e(url('services')) ?>">مشاهده همه خدمات <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
         </div>
         <div class="grid grid-4">
             <?php foreach ($services as $service): ?>
@@ -109,7 +109,7 @@ $stats = $stats ?? [];
                     <div class="card-body">
                         <h3 class="card-title"><a href="<?= e(url('services/' . rawurlencode($service['slug']))) ?>"><?= e($service['title']) ?></a></h3>
                         <p class="card-text"><?= e((string) $service['summary']) ?></p>
-                        <a class="section-link" style="margin-top:auto;font-size:var(--fs-sm)" href="<?= e(url('services/' . rawurlencode($service['slug']))) ?>">توضیحات کامل ←</a>
+                        <a class="section-link" style="margin-top:auto;font-size:var(--fs-sm)" href="<?= e(url('services/' . rawurlencode($service['slug']))) ?>">توضیحات کامل <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
                     </div>
                 </article>
             <?php endforeach; ?>
@@ -126,7 +126,7 @@ $stats = $stats ?? [];
                 <h2 id="gallery-title">گالری مرکز</h2>
                 <p class="section-sub">نگاهی به فعالیت‌های آموزشی، جلسات توانبخشی و کارگاه‌های خلاقیت در مرکز عاطفه.</p>
             </div>
-            <a class="section-link" href="<?= e(url('gallery')) ?>">مشاهده گالری ←</a>
+            <a class="section-link" href="<?= e(url('gallery')) ?>">مشاهده گالری <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
         </div>
         <?php if ($gallery === []): ?>
             <div class="empty-state">
@@ -167,7 +167,7 @@ $stats = $stats ?? [];
                 <h2 id="products-title">کسب‌وکارها و محصولات دست‌ساز</h2>
                 <p class="section-sub">محصولات و فعالیت‌های خلاقانه‌ای که افراد دارای اتیسم ساخته‌اند؛ دیدن مهارت و استعداد، پیش از هر برچسبی.</p>
             </div>
-            <a class="section-link" href="<?= e(url('shop')) ?>">مشاهده همه محصولات ←</a>
+            <a class="section-link" href="<?= e(url('shop')) ?>">مشاهده همه محصولات <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
         </div>
         <?php if ($products === []): ?>
             <div class="empty-state">
@@ -196,7 +196,7 @@ $stats = $stats ?? [];
                 <h2 id="assoc-title">انجمن اتیسم رفسنجان</h2>
                 <p class="section-sub"><?= e($associationIntro1) ?></p>
             </div>
-            <a class="section-link" href="<?= e(url('association')) ?>">آشنایی با انجمن ←</a>
+            <a class="section-link" href="<?= e(url('association')) ?>">آشنایی با انجمن <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
         </div>
         <div class="grid grid-3">
             <div class="field-pill"><span class="dot" style="background:var(--c-red)"></span> حمایت از کودکان اتیسم</div>
@@ -215,7 +215,7 @@ $stats = $stats ?? [];
                 <h2 id="news-title">اخبار و رویدادها</h2>
                 <p class="section-sub">تازه‌ترین اخبار مرکز و رویدادهای پیش‌رو.</p>
             </div>
-            <a class="section-link" href="<?= e(url('news')) ?>">همه اخبار ←</a>
+            <a class="section-link" href="<?= e(url('news')) ?>">همه اخبار <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
         </div>
 
         <?php if ($news === [] && $events === []): ?>
@@ -289,7 +289,7 @@ $stats = $stats ?? [];
                 <h2 id="articles-title">مقالات آموزشی</h2>
                 <p class="section-sub">محتوای علمی و مسئولانه برای آشنایی بهتر خانواده‌ها و جامعه با اتیسم.</p>
             </div>
-            <a class="section-link" href="<?= e(url('articles')) ?>">همه مقالات ←</a>
+            <a class="section-link" href="<?= e(url('articles')) ?>">همه مقالات <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
         </div>
         <?php if ($articles === []): ?>
             <div class="empty-state"><strong>مقالات به‌زودی</strong>مقاله‌های آموزشی در این بخش منتشر می‌شوند.</div>

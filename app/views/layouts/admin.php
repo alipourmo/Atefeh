@@ -101,7 +101,7 @@ if (($user['role'] ?? '') === 'admin') {
                 </div>
             </div>
             <div style="display:flex;gap:var(--sp-3)">
-                <a class="btn btn-secondary btn-sm" href="<?= e(url('')) ?>" target="_blank" rel="noopener">مشاهده سایت ↗</a>
+                <a class="btn btn-secondary btn-sm" href="<?= e(url('')) ?>" target="_blank" rel="noopener">مشاهده سایت <i data-lucide="arrow-up-right" class="inline-icon" aria-hidden="true"></i></a>
             </div>
         </div>
 

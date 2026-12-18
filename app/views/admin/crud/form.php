@@ -222,7 +222,7 @@ $val = static function (string $key, mixed $default = '') use ($data): mixed {
                     <p class="form-hint">
                         آدرس عمومی:
                         <a href="<?= e(url($previewBase . '/' . rawurlencode((string) $val('slug')))) ?>"
-                           target="_blank" rel="noopener" dir="ltr">مشاهده صفحه ↗</a>
+                           target="_blank" rel="noopener" dir="ltr">مشاهده صفحه <i data-lucide="arrow-up-right" class="inline-icon" aria-hidden="true"></i></a>
                     </p>
                 </div>
             <?php endif; ?>

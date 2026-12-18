@@ -47,7 +47,7 @@ use App\Core\View;
                                 <a href="<?= e(url('articles/' . rawurlencode((string) $article['slug']))) ?>"><?= e((string) $article['title']) ?></a>
                             </h2>
                             <p class="card-text"><?= e(excerpt_text((string) $article['excerpt'], 130)) ?></p>
-                            <a class="section-link" style="font-size:var(--fs-sm);margin-top:auto" href="<?= e(url('articles/' . rawurlencode((string) $article['slug']))) ?>">ادامه مطلب ←</a>
+                            <a class="section-link" style="font-size:var(--fs-sm);margin-top:auto" href="<?= e(url('articles/' . rawurlencode((string) $article['slug']))) ?>">ادامه مطلب <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
                         </div>
                     </article>
                 <?php endforeach; ?>

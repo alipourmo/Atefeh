@@ -35,7 +35,7 @@ use App\Core\View;
         <div class="alert alert-info" style="margin-top:var(--sp-10)">
             <strong>نکته:</strong> انتخاب نوع مداخله و برنامه درمانی، پس از ارزیابی تخصصی و با مشورت خانواده انجام می‌شود.
             برای کسب اطلاعات بیشتر یا رزرو نوبت ارزیابی با مرکز تماس بگیرید.
-            <a href="<?= e(url('contact')) ?>">صفحه تماس با ما ←</a>
+            <a href="<?= e(url('contact')) ?>">صفحه تماس با ما <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
         </div>
     </div>
 </section>

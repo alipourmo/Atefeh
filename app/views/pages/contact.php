@@ -16,15 +16,15 @@ use App\Core\View;
         <?php if ($flashSuccess): ?><div class="alert alert-success" role="status"><?= e($flashSuccess) ?></div><?php endif; ?>
         <?php if ($flashError): ?><div class="alert alert-error" role="alert"><?= e($flashError) ?></div><?php endif; ?>
 
-        <div class="grid" style="grid-template-columns:1fr 1.2fr;gap:var(--sp-8);align-items:start">
+        <div class="grid contact-layout">
             <div>
                 <div class="contact-method">
                     <span class="icon" aria-hidden="true"><i data-lucide="map-pin" aria-hidden="true"></i></span>
                     <div>
                         <h3>آدرس</h3>
                         <p><?= e($address) ?></p>
-                        <a href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode($mapQuery !== '' ? $mapQuery : $address) ?>"
-                           rel="noopener noreferrer" target="_blank" style="font-size:var(--fs-sm)">نمایش در نقشه ↗</a>
+                        <a href="https://balad.ir/embed?p=PSIYQJ3J6DYI4w"
+                           rel="noopener noreferrer" target="_blank" style="font-size:var(--fs-sm)">مسیریابی در بلد <i data-lucide="arrow-up-right" class="inline-icon" aria-hidden="true"></i></a>
                     </div>
                 </div>
 
@@ -40,7 +40,7 @@ use App\Core\View;
                 </div>
 
                 <div class="contact-method" style="margin-top:var(--sp-4)">
-                    <span class="icon" aria-hidden="true"><i data-lucide="mail" aria-hidden="true"></i></span>
+                    <span class="icon" aria-hidden="true"><?= View::partial('partials/email-icon') ?></span>
                     <div>
                         <h3>ایمیل</h3>
                         <p><a href="mailto:<?= e($email) ?>" dir="ltr"><?= e($email) ?></a></p>
@@ -58,10 +58,9 @@ use App\Core\View;
                 </div>
 
                 <div class="map-box" style="margin-top:var(--sp-5)">
-                    <iframe
+                    <iframe class="responsive-map"
                         src="https://balad.ir/embed?p=PSIYQJ3J6DYI4w"
-                        title="مشاهده «مرکز اتیسم عاطفه رفسنجان» روی نقشه بلد"
-                        width="600" height="450" frameborder="0" style="border:0;display:block;width:100%;height:100%"
+                        title="پیش‌نمایش «مرکز اتیسم عاطفه رفسنجان» روی نقشه بلد"
                         loading="lazy" allowfullscreen aria-hidden="false" tabindex="0"></iframe>
                 </div>
             </div>

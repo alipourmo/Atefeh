@@ -123,11 +123,6 @@ $s = $settings;
                 <label class="form-label" for="c-igu">لینک اینستاگرام</label>
                 <input class="form-control" id="c-igu" name="contact_instagram_url" dir="ltr" value="<?= e((string) $s['contact_instagram_url']) ?>">
             </div>
-            <div class="form-group">
-                <label class="form-label" for="c-map">عبارت جست‌وجوی نقشه</label>
-                <input class="form-control" id="c-map" name="contact_map_query" value="<?= e((string) $s['contact_map_query']) ?>">
-                <span class="field-note">برای نمایش نقشه و لینک مسیریابی استفاده می‌شود. مختصات دقیق نیازی نیست؛ مثلاً: «رفسنجان، میدان ۹ دی، خیابان رجایی»</span>
-            </div>
         </div>
 
     <?php // ===================================================== HOME ?>

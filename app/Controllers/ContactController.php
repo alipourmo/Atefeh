@@ -35,7 +35,6 @@ final class ContactController extends Controller
             'email' => (string) Settings::get('contact_email', ''),
             'instagram' => (string) Settings::get('contact_instagram', ''),
             'instagramUrl' => (string) Settings::get('contact_instagram_url', ''),
-            'mapQuery' => (string) Settings::get('contact_map_query', ''),
             'flashSuccess' => flash('success'),
             'flashError' => flash('error'),
             'old' => $old,
