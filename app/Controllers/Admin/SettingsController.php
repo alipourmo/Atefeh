@@ -78,7 +78,7 @@ final class SettingsController extends AdminController
                 case 'contact':
                     $this->saveSimple($request, [
                         'contact_name', 'contact_address', 'contact_phone1', 'contact_phone2',
-                        'contact_email', 'contact_instagram', 'contact_instagram_url', 'contact_map_query',
+                        'contact_email', 'contact_instagram', 'contact_instagram_url',
                     ]);
                     break;
 
@@ -250,7 +250,7 @@ final class SettingsController extends AdminController
             'site_name', 'site_short_name', 'site_tagline', 'footer_text', 'site_logo',
             'site_instagram', 'site_instagram_url', 'site_email', 'maintenance', 'maintenance_message', 'notify_email',
             'contact_name', 'contact_address', 'contact_phone1', 'contact_phone2', 'contact_email',
-            'contact_instagram', 'contact_instagram_url', 'contact_map_query',
+            'contact_instagram', 'contact_instagram_url',
             'hero_title', 'hero_text', 'hero_image',
             'home_products_enabled', 'home_gallery_enabled', 'home_news_enabled', 'home_articles_enabled',
             'about_intro', 'about_history', 'about_mission', 'about_vision',

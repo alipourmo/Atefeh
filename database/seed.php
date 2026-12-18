@@ -64,7 +64,6 @@ return [
         'contact_email' => 'autismcenteratefeh@gmail.com',
         'contact_instagram' => '@autism.atefeh.center',
         'contact_instagram_url' => 'https://www.instagram.com/autism.atefeh.center/',
-        'contact_map_query' => 'رفسنجان، میدان ۹ دی، خیابان رجایی', // used for a map search link (no invented coordinates)
 
         // ----- Donation --------------------------------------------------
         // PLACEHOLDERS — real values must be entered by the center in admin.

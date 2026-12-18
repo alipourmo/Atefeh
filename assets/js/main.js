@@ -5,6 +5,7 @@
 (function () {
   'use strict';
 
+  document.documentElement.classList.add('js-enabled');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Hero video (popup) ---------------------------------- */
@@ -19,11 +20,22 @@
   var toggle = document.getElementById('nav-toggle');
   var nav = document.getElementById('main-nav');
   if (toggle && nav) {
+    var dropdowns = Array.prototype.slice.call(nav.querySelectorAll('.nav-dropdown'));
+
+    function closeAllDropdowns() {
+      dropdowns.forEach(function (item) {
+        item.classList.remove('is-open');
+        var button = item.querySelector('.nav-dropdown-toggle');
+        if (button) { button.setAttribute('aria-expanded', 'false'); }
+      });
+    }
+
     function setMenuOpen(open) {
       nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
       document.documentElement.classList.toggle('nav-open', open);
+      if (!open) { closeAllDropdowns(); }
 
       // Lucide replaces its placeholder with SVG, so rebuild it for the X/menu state.
       var icon = document.createElement('i');
@@ -39,10 +51,32 @@
       setMenuOpen(!nav.classList.contains('is-open'));
     });
     nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) { setMenuOpen(false); }
+      var groupButton = e.target.closest('.nav-dropdown-toggle');
+      if (groupButton) {
+        e.preventDefault();
+        var group = groupButton.closest('.nav-dropdown');
+        var open = !group.classList.contains('is-open');
+        closeAllDropdowns();
+        group.classList.toggle('is-open', open);
+        groupButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+        return;
+      }
+      if (e.target.closest('a')) {
+        closeAllDropdowns();
+        if (nav.classList.contains('is-open')) { setMenuOpen(false); }
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav-dropdown')) { closeAllDropdowns(); }
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      if (e.key !== 'Escape') { return; }
+      var openGroup = nav.querySelector('.nav-dropdown.is-open');
+      if (openGroup) {
+        var groupButton = openGroup.querySelector('.nav-dropdown-toggle');
+        closeAllDropdowns();
+        if (groupButton) { groupButton.focus(); }
+      } else if (nav.classList.contains('is-open')) {
         setMenuOpen(false);
         toggle.focus();
       }

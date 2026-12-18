@@ -101,7 +101,7 @@ $timeline = [
                 <h2>محیط آموزشی و توان‌بخشی</h2>
                 <p class="section-sub">بخشی از فضای مرکز و فعالیت‌های روزانه؛ تصاویر واقعی پس از کسب مجوزهای لازم در گالری منتشر می‌شوند.</p>
             </div>
-            <a class="section-link" href="<?= e(url('gallery')) ?>">گالری مرکز ←</a>
+            <a class="section-link" href="<?= e(url('gallery')) ?>">گالری مرکز <i data-lucide="arrow-left" class="inline-icon" aria-hidden="true"></i></a>
         </div>
         <div class="grid grid-3">
             <?php for ($i = 0; $i < 3; $i++): ?>

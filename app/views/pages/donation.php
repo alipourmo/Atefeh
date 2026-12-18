@@ -14,7 +14,7 @@ use App\Core\View;
 <?php // ================= 1. Monetary ================= ?>
 <section class="section" id="monetary" aria-labelledby="money-title">
     <div class="container">
-        <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:var(--sp-8);align-items:start">
+        <div class="donation-money-layout">
             <div>
                 <div class="section-head" style="margin-bottom:var(--sp-5)">
                     <div>
@@ -153,19 +153,14 @@ use App\Core\View;
 
             <div>
                 <div class="map-box">
-                    <?php if ($mapQuery !== ''): ?>
-                        <iframe
-                            title="نقشه موقعیت مرکز عاطفه رفسنجان"
-                            src="https://maps.google.com/maps?q=<?= rawurlencode($mapQuery) ?>&output=embed"
-                            width="100%" height="100%" style="border:0;display:block;min-height:260px"
-                            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-                    <?php else: ?>
-                        <?= View::partial('partials/placeholder', ['label' => 'نقشه مرکز', 'sub' => 'پس از ثبت دقیق موقعیت در پنل مدیریت نمایش داده می‌شود.']) ?>
-                    <?php endif; ?>
+                    <iframe class="responsive-map"
+                        title="پیش‌نمایش موقعیت مرکز عاطفه رفسنجان در بلد"
+                        src="https://balad.ir/embed?p=PSIYQJ3J6DYI4w"
+                        loading="lazy" allowfullscreen aria-hidden="false" tabindex="0"></iframe>
                 </div>
                 <a class="btn btn-outline btn-block" style="margin-top:var(--sp-4)"
-                   href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode($mapQuery !== '' ? $mapQuery : $address) ?>"
-                   rel="noopener noreferrer" target="_blank">مسیریابی در نقشه گوگل ↗</a>
+                   href="https://balad.ir/embed?p=PSIYQJ3J6DYI4w"
+                   rel="noopener noreferrer" target="_blank">بازکردن موقعیت در بلد برای مسیریابی <i data-lucide="arrow-up-right" class="inline-icon" aria-hidden="true"></i></a>
             </div>
         </div>
     </div>

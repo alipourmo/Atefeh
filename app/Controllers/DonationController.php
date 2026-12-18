@@ -37,7 +37,6 @@ final class DonationController extends Controller
             'address' => (string) Settings::get('contact_address', ''),
             'phone1' => (string) Settings::get('contact_phone1', ''),
             'phone2' => (string) Settings::get('contact_phone2', ''),
-            'mapQuery' => (string) Settings::get('contact_map_query', ''),
         ]);
     }
 }
